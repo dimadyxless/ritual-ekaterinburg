@@ -75,14 +75,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="approach section" id="approach">
-          <div className="approach-copy"><p className="eyebrow">ПАМЯТНИКИ</p><h2>Сохраним память<br /><em>о дорогом человеке</em></h2><p className="body-copy">Обсудим памятник, который отразит ваши чувства и память о близком. Поможем определиться с формой, материалом и оформлением, согласуем детали и стоимость.</p><ul className="principles"><li><Check size={17} /><div><h3>Форма и материал</h3><p>Рассмотрим ваши пожелания к внешнему виду и размерам памятника.</p></div></li><li><Check size={17} /><div><h3>Портрет и памятная надпись</h3><p>Обсудим фотографию, имя, даты и слова, которые важно сохранить.</p></div></li><li><Check size={17} /><div><h3>Согласование деталей</h3><p>Стоимость, сроки и условия установки уточним до оформления заказа.</p></div></li></ul><button className="button gold monument-order" onClick={() => openContact('monument')}>Заказать памятник <ArrowUpRight size={18} /></button></div>
-        </section>
-
-
         <section className="services section atmosphere-section" id="services">
           <div className="section-heading"><div><p className="eyebrow">ПОМОЩЬ И ПОДДЕРЖКА</p><h2>Возьмём на себя<br /><em>организационные заботы</em></h2></div><p className="section-intro">Вы можете обратиться за отдельной услугой<br />или обсудить организацию прощания целиком.</p></div>
           <div className="service-grid">{services.map(({ title, text, icon: Icon }, index) => <button className="service" key={title} onClick={() => openContact(index === 0)}><Icon className="service-icon" size={32} strokeWidth={1.1} /><h3>{title}</h3><p>{text}</p><span className="service-action">Обсудить услугу <ArrowUpRight size={18} /></span></button>)}</div>
+        </section>
+
+
+        <section className="approach section" id="approach">
+          <div className="approach-copy"><p className="eyebrow">ПАМЯТНИКИ</p><h2>Сохраним память<br /><em>о дорогом человеке</em></h2><p className="body-copy">Обсудим памятник, который отразит ваши чувства и память о близком. Поможем определиться с формой, материалом и оформлением, согласуем детали и стоимость.</p><ul className="principles"><li><Check size={17} /><div><h3>Форма и материал</h3><p>Рассмотрим ваши пожелания к внешнему виду и размерам памятника.</p></div></li><li><Check size={17} /><div><h3>Портрет и памятная надпись</h3><p>Обсудим фотографию, имя, даты и слова, которые важно сохранить.</p></div></li><li><Check size={17} /><div><h3>Согласование деталей</h3><p>Стоимость, сроки и условия установки уточним до оформления заказа.</p></div></li></ul><button className="button gold monument-order" onClick={() => openContact('monument')}>Заказать памятник <ArrowUpRight size={18} /></button></div>
         </section>
         <section className="steps-section section atmosphere-section"><div className="container"><p className="eyebrow">С ЧЕГО НАЧАТЬ</p><h2>Вам достаточно <em>связаться с нами</em></h2><div className="steps"><article><span className="step-number">01</span><h3>Расскажите о ситуации</h3><p>Позвоните или напишите.<br />Начнём с того, какая помощь нужна.</p></article><article><span className="step-number">02</span><h3>Обсудим детали</h3><p>Уточним пожелания, адреса,<br />сроки и состав услуг.</p></article><article><span className="step-number">03</span><h3>Согласуем порядок работы</h3><p>Определим стоимость<br />и последовательность действий.</p></article></div></div></section>
 
