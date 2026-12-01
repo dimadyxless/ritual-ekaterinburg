@@ -261,3 +261,12 @@ body::before {
  .transport-dialog > p:not(.eyebrow) { margin-block:14px; }
  .transport-dialog > .dialog-options { margin-top:0; }
 }
+/* Transport dialog: marble surface, quieter photo, unboxed close control. */
+.contact-dialog.transport-dialog {
+ background:#211e18 url('../public/images/dark-gold-marble.webp') center / cover no-repeat;
+}
+.transport-dialog .transport-photo { opacity:.48; }
+.transport-dialog .dialog-close,.transport-dialog .dialog-close:hover {
+ background:transparent; border:0; border-radius:0; box-shadow:none; color:#f3e7d4;
+}
+.transport-dialog .dialog-options > div { background:#19181545; }
