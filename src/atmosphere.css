@@ -318,3 +318,19 @@ body::before {
  .blog-articles article > p:not(.eyebrow) { font-size:17px; }
  .blog-articles .button { width:100%; }
 }
+/* Blend the marble header into the lighter wall without a hard seam. */
+.site-header {
+ border-bottom:0;
+ background-image:linear-gradient(to bottom,transparent 58%,#211e18 100%),url('../public/images/dark-gold-marble.webp');
+}
+.hero-art::after {
+ content:'';
+ position:absolute;
+ inset:0 0 auto;
+ height:clamp(100px,10vw,170px);
+ background:linear-gradient(to bottom,#211e18 0%,#211e18d6 16%,#211e1880 42%,#211e182b 72%,transparent 100%);
+ pointer-events:none;
+}
+@media(max-width:760px) {
+ .hero-art::after { height:90px; }
+}
