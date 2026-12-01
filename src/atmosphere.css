@@ -334,3 +334,7 @@ body::before {
 @media(max-width:760px) {
  .hero-art::after { height:90px; }
 }
+/* Lift the gold wordmark while retaining its original relief and transparency. */
+.header-wordmark img {
+ filter:brightness(1.65) saturate(.78) drop-shadow(0 1px 2px #caa36540);
+}
