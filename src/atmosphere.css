@@ -247,3 +247,17 @@ body::before {
 .transport-dialog > .demo-note { order:3; margin-top:150px; margin-bottom:20px; }
 .transport-dialog > .dialog-options { order:4; margin-top:0; }
 @media(max-width:760px) { .transport-dialog > .demo-note { margin-top:110px; } }
+
+/* Clear vehicle area, with contact choices entirely below the photograph. */
+.transport-dialog::before { content:none; }
+.contact-dialog.transport-dialog[open] { display:block; }
+.transport-dialog .transport-photo { display:block; width:100%; height:auto; opacity:.72; border-radius:10px; margin:18px 0 22px; }
+.transport-dialog > .dialog-options { margin-top:0; }
+.contact-dialog.transport-dialog { padding:40px 30px 28px; }
+.transport-dialog > .eyebrow { margin-bottom:18px; }
+@media(max-width:760px) {
+ .contact-dialog.transport-dialog { padding:48px 18px 22px; }
+ .transport-dialog .transport-photo { margin:14px 0 18px; }
+ .transport-dialog > p:not(.eyebrow) { margin-block:14px; }
+ .transport-dialog > .dialog-options { margin-top:0; }
+}
