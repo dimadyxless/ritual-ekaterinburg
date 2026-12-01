@@ -411,3 +411,19 @@ body::before {
 .site-header .header-phone:focus-visible {
  filter:brightness(1.15) drop-shadow(0 1px 1px #000c);
 }
+/* Solid gold faces with edge highlights and relief shadows, not a fill gradient. */
+.site-header .navigation a,
+.site-header .navigation.is-open a,
+.site-header .header-phone {
+ background:none;
+ color:#d5ae70;
+ -webkit-text-fill-color:currentColor;
+ filter:none;
+ text-shadow:-.45px -.6px 0 #f6dfae,.65px .8px 0 #70451f,1.3px 1.8px 1px #080604,0 3px 4px #0009;
+}
+.site-header .navigation a:hover,
+.site-header .navigation a:focus-visible,
+.site-header .header-phone:hover,
+.site-header .header-phone:focus-visible {
+ color:#ebca91; filter:none;
+}
