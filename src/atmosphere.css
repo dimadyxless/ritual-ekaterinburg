@@ -427,3 +427,25 @@ body::before {
 .site-header .header-phone:focus-visible {
  color:#ebca91; filter:none;
 }
+/* Dark bronze faces and fine illuminated edges, as in the wordmark. */
+.site-header .navigation a,
+.site-header .navigation.is-open a,
+.site-header .header-phone {
+ font-weight:400;
+ background:none;
+ color:#73502c;
+ -webkit-text-fill-color:#73502c;
+ -webkit-text-stroke:.3px #d4ae73;
+ text-shadow:-.4px -.55px 0 #f3d9a5,.6px .8px 0 #211307,1px 2px 2px #000b;
+ filter:none;
+}
+.site-header .header-phone {
+ -webkit-text-stroke:.45px #d4ae73;
+ letter-spacing:1.2px;
+}
+.site-header .navigation a:hover,
+.site-header .navigation a:focus-visible,
+.site-header .header-phone:hover,
+.site-header .header-phone:focus-visible {
+ color:#a27943; -webkit-text-fill-color:#a27943; filter:none;
+}
