@@ -482,3 +482,7 @@ body::before {
  .nav-lettering { height:21px; }
  .nav-lettering.nav-phone { height:25px; }
 }
+@media(min-width:761px) and (max-width:1199px) {
+ .site-header { flex-wrap:wrap; height:auto; min-height:106px; padding-block:10px; }
+ .site-header .navigation { order:3; flex-basis:100%; }
+}
