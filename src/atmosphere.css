@@ -238,3 +238,12 @@ body::before {
 }
 .transport-dialog::before { inset:60px 0 auto; aspect-ratio:3/2; background:url('../public/images/transport-fords.webp') center / contain no-repeat; opacity:.5; mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 82%,transparent); }
 @media(max-width:760px) { .transport-dialog::before { top:115px; background-position:center; } .transport-dialog .dialog-options { margin-top:90px; } }
+
+/* Keep transport contact choices below the photo and explanatory note. */
+.contact-dialog.transport-dialog[open] { display:flex; flex-direction:column; }
+.transport-dialog > .eyebrow { order:0; }
+.transport-dialog > h2 { order:1; }
+.transport-dialog > p:not(.eyebrow):not(.demo-note) { order:2; }
+.transport-dialog > .demo-note { order:3; margin-top:150px; margin-bottom:20px; }
+.transport-dialog > .dialog-options { order:4; margin-top:0; }
+@media(max-width:760px) { .transport-dialog > .demo-note { margin-top:110px; } }
