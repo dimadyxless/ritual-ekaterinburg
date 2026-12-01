@@ -49,7 +49,7 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main">Перейти к содержанию</a>
       <header className="site-header">
-        <a className="brand" href="./" aria-label="Белореченская 10 — на главную"><Flower2 size={32} strokeWidth={1} /><span>Белореченская 10<small>ЕКАТЕРИНБУРГ</small></span></a>
+        <a className="brand header-wordmark" href="./" aria-label="Белореченская 10 — на главную"><img src="./images/header-wordmark.webp" alt="Белореченская 10 — ритуальная служба" /></a>
         <nav aria-label="Основная навигация" className={menuOpen ? 'navigation is-open' : 'navigation'}>
           <a href="./monuments.html">Памятники</a>
           <a href={isMonuments ? './#services' : '#services'} onClick={() => setMenuOpen(false)}>Услуги</a>

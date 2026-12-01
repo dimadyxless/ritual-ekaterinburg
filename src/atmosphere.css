@@ -287,3 +287,8 @@ body::before {
 @media(prefers-reduced-motion:reduce) {
  .contact-dialog[open],.contact-dialog[open]::backdrop,.contact-dialog[open] .transport-photo,.contact-dialog[open] .dialog-options { animation:none !important; }
 }
+
+.site-header .header-wordmark { display:block; width:340px; flex:none; }
+.header-wordmark img { display:block; width:100%; height:auto; max-height:86px; object-fit:contain; filter:drop-shadow(0 1px 2px #caa36540); }
+@media(max-width:1050px) { .site-header .header-wordmark { width:280px; } }
+@media(max-width:760px) { .site-header .header-wordmark { width:min(270px,calc(100% - 60px)); flex:none; } .header-wordmark img { max-height:78px; } }
