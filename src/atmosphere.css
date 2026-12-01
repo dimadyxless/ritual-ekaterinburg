@@ -506,3 +506,25 @@ body::before {
 .messenger-icons-card .social-max { padding:0; }
 .messenger-icons-card .social-max img { width:44px; height:44px; }
 .messenger-icons-card .social-telegram,.messenger-icons-card .social-whatsapp { border-radius:50%; }
+/* Four distinct touch targets, each with a smaller icon and readable name. */
+.transport-contact-cards .messenger-icons-card { padding:12px; }
+.messenger-icons-card .social-options { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.messenger-icons-card .social-option {
+ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+ width:100%; height:auto; min-height:70px; padding:8px 3px;
+ background:#17151066; border:1px solid #b6955a66; border-radius:8px;
+ color:#f3e7d4; font-family:inherit;
+}
+.messenger-icons-card .social-icon { display:grid; place-items:center; width:28px; height:28px; border-radius:7px; }
+.messenger-icons-card .social-option img { width:20px; height:20px; }
+.messenger-icons-card .social-max img { width:28px; height:28px; }
+.messenger-icons-card .social-vk .social-icon { background:#0077ff; }
+.messenger-icons-card .social-telegram .social-icon { background:#27a7e7; border-radius:50%; }
+.messenger-icons-card .social-whatsapp .social-icon { background:#25d366; border-radius:50%; }
+.messenger-icons-card .social-label { color:#f3e7d4; font-size:12px; line-height:1.2; white-space:nowrap; }
+.messenger-icons-card .social-option:focus-visible { outline:2px solid #e4c28b; outline-offset:2px; }
+@media(max-width:380px) {
+ .transport-contact-cards .messenger-icons-card { padding:8px; }
+ .messenger-icons-card .social-options { gap:6px; }
+ .messenger-icons-card .social-label { font-size:11px; }
+}
