@@ -57,7 +57,6 @@ export default function Home() {
           <a href={isMonuments ? './#questions' : '#questions'} onClick={() => setMenuOpen(false)}>Вопросы</a>
           <a href="#contacts" onClick={() => setMenuOpen(false)}>Контакты</a>
         </nav>
-        <button className="header-contact" aria-label="Связаться с компанией" onClick={() => openContact()}><Phone size={15} /> Связаться</button>
         <button className="menu-toggle" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
       <main id="main">
