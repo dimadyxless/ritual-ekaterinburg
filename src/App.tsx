@@ -16,6 +16,7 @@ const questions = [
 ];
 
 export default function Home() {
+  const isBlog = window.location.pathname.endsWith('/blog.html');
   const isMonuments = window.location.pathname.endsWith('/monuments.html');
   const dialog = useRef<HTMLDialogElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -52,15 +53,28 @@ export default function Home() {
         <a className="brand header-wordmark" href="./" aria-label="Белореченская 10 — на главную"><img src="./images/header-wordmark.webp" alt="Белореченская 10 — ритуальная служба" /></a>
         <nav aria-label="Основная навигация" className={menuOpen ? 'navigation is-open' : 'navigation'}>
           <a href="./monuments.html">Памятники</a>
-          <a href={isMonuments ? './#services' : '#services'} onClick={() => setMenuOpen(false)}>Услуги</a>
-          <a href={isMonuments ? './#approach' : '#approach'} onClick={() => setMenuOpen(false)}>Наш подход</a>
-          <a href={isMonuments ? './#questions' : '#questions'} onClick={() => setMenuOpen(false)}>Вопросы</a>
+          <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}>Блог</a>
+          <a href={(isMonuments || isBlog) ? './#services' : '#services'} onClick={() => setMenuOpen(false)}>Услуги</a>
+          <a href={(isMonuments || isBlog) ? './#approach' : '#approach'} onClick={() => setMenuOpen(false)}>Наш подход</a>
+          <a href={(isMonuments || isBlog) ? './#questions' : '#questions'} onClick={() => setMenuOpen(false)}>Вопросы</a>
           <a href="#contacts" onClick={() => setMenuOpen(false)}>Контакты</a>
         </nav>
         <button className="menu-toggle" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
       <main id="main">
-        {isMonuments ? <>
+        {isBlog ? <>
+          <section className="container section blog-page" aria-labelledby="blog-title">
+            <a className="back-link" href="./">← На главную</a>
+            <p className="eyebrow">БЕЛОРЕЧЕНСКАЯ 10 · БЛОГ</p>
+            <h1 id="blog-title">Полезное <em>рядом</em></h1>
+            <p className="body-copy">Спокойно о том, что важно: подготовка к обращению, перевозка и оформление памятника.</p>
+            <div className="blog-articles">
+              <article><p className="eyebrow">ПЕРВОЕ ОБРАЩЕНИЕ</p><h2>С чего начать разговор</h2><p>Кратко расскажите, какая помощь нужна: перевозка, подготовка прощания или памятник. Назовите удобный способ связи и вопросы, которые хотите обсудить.</p><p>Перед подтверждением заказа уточните перечень услуг, стоимость и сроки. Договорённости удобно сохранить в одном сообщении.</p></article>
+              <article><p className="eyebrow">ПЕРЕВОЗКА</p><h2>Что подготовить для заказа</h2><p>Запишите адрес отправления и место назначения, желаемые дату и время. Если есть особенности подъезда, сообщите о них заранее.</p><p>Обсудите маршрут, состав услуги и итоговую стоимость. Уточните, какая информация потребуется именно для вашей ситуации.</p><button className="button gold" onClick={() => openContact(true)}>Заказать перевозку <ArrowUpRight size={18}/></button></article>
+              <article><p className="eyebrow">ПАМЯТНИКИ</p><h2>Какие детали продумать заранее</h2><p>Соберите пожелания к форме и материалу, выберите фотографию, проверьте написание имени и дат. Если есть пример оформления, сохраните его для обсуждения.</p><p>До изготовления согласуйте макет, размеры, надпись, стоимость и условия установки.</p><a className="button gold" href="./monuments.html">Подробнее о памятниках <ArrowUpRight size={18}/></a></article>
+            </div>
+          </section>
+        </> : isMonuments ? <>
           <section className="monuments-intro container section">
             <a className="back-link" href="./">← На главную</a>
             <p className="eyebrow">ПАМЯТНИКИ · ЕКАТЕРИНБУРГ</p>
@@ -124,6 +138,7 @@ export default function Home() {
             <a href="./#approach">Наш подход</a>
             <a href="./#services">Услуги</a>
             <a href="./monuments.html">Памятники</a>
+          <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}>Блог</a>
             <a href="./#questions">Частые вопросы</a>
             <a href="#contacts">Контакты</a>
           </nav>
