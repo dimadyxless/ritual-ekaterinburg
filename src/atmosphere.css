@@ -352,3 +352,17 @@ body::before {
 }
 .site-header .menu-toggle > svg { filter:drop-shadow(0 1px 1px #000b); }
 .site-header .menu-toggle:focus-visible { outline:2px solid #e4c28b; outline-offset:3px; }
+/* Metallic lettering for the expanded mobile navigation. */
+@media(max-width:760px) {
+ .site-header .navigation.is-open a {
+  color:#e4c28b;
+  background-image:linear-gradient(170deg,#fff0cf 0%,#e6c28a 28%,#aa793e 48%,#f2d69f 65%,#c49a5d 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1px #000b);
+  font-weight:700;
+ }
+ .site-header .navigation.is-open a:hover,
+ .site-header .navigation.is-open a:focus-visible { filter:brightness(1.15) drop-shadow(0 1px 1px #000b); }
+}
