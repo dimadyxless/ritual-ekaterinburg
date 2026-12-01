@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, Flower2, MapPin, Menu, MessageCircle, Phone, Truck, X } from 'lucide-react';
 
 const services = [
@@ -18,12 +18,30 @@ const questions = [
 export default function Home() {
   const isMonuments = window.location.pathname.endsWith('/monuments.html');
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
+  function resetClosing() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+    dialog.current?.removeAttribute('data-closing');
+  }
+  function closeContact() {
+    const modal = dialog.current;
+    if (!modal?.open || modal.hasAttribute('data-closing')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      modal.close();
+      return;
+    }
+    modal.setAttribute('data-closing', 'true');
+    closeTimer.current = setTimeout(() => { modal.close(); resetClosing(); }, 180);
+  }
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactTitle, setContactTitle] = useState('Давайте обсудим, какая помощь нужна');
 
   function openContact(transport: boolean | 'monument' = false) {
     setContactTitle(transport === 'monument' ? 'Заказать памятник' : transport ? 'Заказать перевозку' : 'Давайте обсудим, какая помощь нужна');
     setMenuOpen(false);
+    resetClosing();
     dialog.current?.showModal();
   }
 
@@ -129,8 +147,8 @@ export default function Home() {
           <a href="#">Наверх <ArrowUpRight size={15} /></a>
         </div>
       </footer>
-      <dialog ref={dialog} aria-labelledby="contact-title" className={contactTitle === 'Заказать перевозку' ? 'contact-dialog transport-dialog' : 'contact-dialog'} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-        <button className="dialog-close" aria-label="Закрыть" onClick={() => dialog.current?.close()}><X /></button><p className="eyebrow">ЕКАТЕРИНБУРГ</p><h2 id="contact-title">{contactTitle}</h2><p>{contactTitle === 'Заказать памятник' ? 'Расскажите о желаемой форме, материале и оформлении памятника. Если есть, подготовьте фотографию или пример.' : 'Выберите удобный способ связи. Для перевозки подготовьте адрес отправления и место назначения.'}</p>{contactTitle === 'Заказать перевозку' && <img className="transport-photo" src="./images/transport-fords-clean.webp" alt="Два автомобиля Ford для перевозки" width="1200" height="800" />}<div className="dialog-options"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div><MessageCircle size={23} /><strong>В мессенджере</strong><span>Ссылка будет добавлена</span></div></div>{contactTitle !== 'Заказать перевозку' && <p className="demo-note">Это предварительный макет. Приём обращений станет доступен после добавления контактов компании.</p>}{contactTitle !== 'Заказать перевозку' && <button className="button outline" onClick={() => dialog.current?.close()}>Вернуться на сайт</button>}
+      <dialog ref={dialog} aria-labelledby="contact-title" className={contactTitle === 'Заказать перевозку' ? 'contact-dialog transport-dialog' : 'contact-dialog'} onClose={resetClosing} onCancel={(event) => { event.preventDefault(); closeContact(); }} onClick={(event) => { if (event.target !== event.currentTarget) return; const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeContact(); }}>
+        <button className="dialog-close" aria-label="Закрыть" onClick={closeContact}><X /></button><p className="eyebrow">ЕКАТЕРИНБУРГ</p><h2 id="contact-title">{contactTitle}</h2><p>{contactTitle === 'Заказать памятник' ? 'Расскажите о желаемой форме, материале и оформлении памятника. Если есть, подготовьте фотографию или пример.' : 'Выберите удобный способ связи. Для перевозки подготовьте адрес отправления и место назначения.'}</p>{contactTitle === 'Заказать перевозку' && <img className="transport-photo" src="./images/transport-fords-clean.webp" alt="Два автомобиля Ford для перевозки" width="1200" height="800" />}<div className="dialog-options"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div><MessageCircle size={23} /><strong>В мессенджере</strong><span>Ссылка будет добавлена</span></div></div>{contactTitle !== 'Заказать перевозку' && <p className="demo-note">Это предварительный макет. Приём обращений станет доступен после добавления контактов компании.</p>}{contactTitle !== 'Заказать перевозку' && <button className="button outline" onClick={closeContact}>Вернуться на сайт</button>}
       </dialog>
     </>
   );
