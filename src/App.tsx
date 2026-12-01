@@ -104,12 +104,12 @@ export default function Home() {
               <h1 id="hero-title">Бережно поможем<br />в <em>трудный момент.</em></h1>
             <p className="hero-description">Организация прощания и перевозка.<br />С вниманием к вашей семье<br className="mobile-break" /> и уважением к памяти близкого.</p>
             <div className="hero-actions"><button className="button gold" onClick={() => openContact(true)}><Truck size={19} /> Заказать перевозку <ArrowUpRight size={18} /></button></div>
-            <p className="hero-note">Начнём с простого разговора. Поможем разобраться.</p>
+            
           </div>
         </section>
 
         <section className="services section atmosphere-section" id="services">
-          <div className="section-heading"><div><p className="eyebrow">ПОМОЩЬ И ПОДДЕРЖКА</p><h2>Возьмём на себя<br /><em>организационные заботы</em></h2></div><p className="section-intro">Вы можете обратиться за отдельной услугой<br />или обсудить организацию прощания целиком.</p></div>
+          <div className="section-heading"><div><h2>Возьмём на себя<br /><em>организационные заботы</em></h2></div><p className="section-intro">Вы можете обратиться за отдельной услугой<br />или обсудить организацию прощания целиком.</p></div>
           <div className="service-grid">{services.map(({ title, text, icon: Icon }, index) => <button className="service" key={title} onClick={() => openContact(index === 0)}><Icon className="service-icon" size={32} strokeWidth={1.1} /><h3>{title}</h3><p>{text}</p><span className="service-action">Обсудить услугу <ArrowUpRight size={18} /></span></button>)}</div>
         </section>
 
