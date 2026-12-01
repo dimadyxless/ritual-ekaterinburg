@@ -486,3 +486,15 @@ body::before {
  .site-header { flex-wrap:wrap; height:auto; min-height:106px; padding-block:10px; }
  .site-header .navigation { order:3; flex-basis:100%; }
 }
+/* Compact contact icons below the vehicle photograph. */
+.social-options { display:flex; justify-content:center; align-items:center; gap:24px; margin-top:22px; }
+.social-option { display:grid; place-items:center; width:52px; height:52px; flex:none; border:0; border-radius:14px; padding:10px; box-shadow:none; }
+.social-option img { display:block; width:32px; height:32px; }
+.social-max { background:transparent; padding:0; }
+.social-max img { width:52px; height:52px; }
+.social-vk { background:#0077ff; }
+.social-telegram { background:#27a7e7; border-radius:50%; }
+.social-whatsapp { background:#25d366; border-radius:50%; }
+.social-vk img,.social-telegram img,.social-whatsapp img { filter:brightness(0) invert(1); }
+.social-option[aria-disabled="true"] { cursor:default; }
+@media(max-width:380px) { .social-options { gap:16px; } }
