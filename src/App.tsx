@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, Flower2, MapPin, Menu, MessageCircle, Phone, Truck, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Flower2, MapPin, MessageCircle, Phone, Truck, X } from 'lucide-react';
 
 const services = [
   { title: 'Перевозка', text: 'Бережная транспортировка. Обсудим адрес, маршрут и необходимые условия.', icon: Truck },
@@ -59,7 +59,7 @@ export default function Home() {
           <a href={(isMonuments || isBlog) ? './#questions' : '#questions'} onClick={() => setMenuOpen(false)}>Вопросы</a>
           <a href="#contacts" onClick={() => setMenuOpen(false)}>Контакты</a>
         </nav>
-        <button className="menu-toggle" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        <button className="menu-toggle" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <span className="gold-menu-bars" aria-hidden="true"><i /><i /><i /></span>}</button>
       </header>
       <main id="main">
         {isBlog ? <>
