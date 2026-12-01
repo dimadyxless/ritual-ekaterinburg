@@ -540,3 +540,7 @@ body::before {
  .hero .hero-content { padding-bottom:20px; }
  .hero + .services { padding-top:20px; }
 }
+/* Pull the mobile introduction closer to the logo without shrinking the artwork. */
+@media(max-width:760px) {
+ .hero .hero-content { margin-top:-32px; padding-top:0; }
+}
