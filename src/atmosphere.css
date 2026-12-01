@@ -528,3 +528,10 @@ body::before {
  .messenger-icons-card .social-options { gap:6px; }
  .messenger-icons-card .social-label { font-size:11px; }
 }
+/* The artwork itself is offset: align its lettering, not its canvas edges. */
+@media(max-width:1100px) {
+ .hero-art .hero-image {
+  width:104.6%; height:104.6%; left:0; top:-2.3%;
+  object-position:center;
+ }
+}
