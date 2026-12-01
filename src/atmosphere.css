@@ -366,3 +366,31 @@ body::before {
  .site-header .navigation.is-open a:hover,
  .site-header .navigation.is-open a:focus-visible { filter:brightness(1.15) drop-shadow(0 1px 1px #000b); }
 }
+/* Header phone: metallic gold lettering, matching the brand. */
+.header-phone {
+ font-family:"Tinos",serif; font-size:28px; font-weight:700; letter-spacing:1px;
+ white-space:nowrap; text-decoration:none; color:#e4c28b;
+ background:linear-gradient(170deg,#fff0cf 0%,#e6c28a 28%,#aa793e 48%,#f2d69f 65%,#c49a5d 100%);
+ background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 1px #000b); padding-block:12px;
+}
+@media(min-width:761px) and (max-width:1199px) {
+ .header-phone { font-size:19px; letter-spacing:0; }
+ .site-header { gap:16px; }
+ .site-header .header-wordmark { width:200px; }
+ .site-header .navigation { gap:10px; }
+}
+@media(max-width:900px) and (min-width:761px) {
+ .site-header { flex-wrap:wrap; height:auto; min-height:106px; padding-block:10px; }
+ .site-header .navigation { order:3; flex-basis:100%; }
+}
+ .mobile-menu-phone { display:none; }
+@media(max-width:760px) {
+ .site-header .header-phone { display:none; }
+ .site-header { position:relative; }
+ .site-header .navigation.is-open { top:100%; max-height:calc(100dvh - 100px); overflow-y:auto; }
+ .site-header .navigation.is-open .mobile-menu-phone {
+  display:block; font-size:25px; letter-spacing:1px; padding-block:16px;
+  margin-top:4px; border-top:1px solid #c49a5d44;
+ }
+}

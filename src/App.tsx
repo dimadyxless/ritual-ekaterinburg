@@ -58,7 +58,9 @@ export default function Home() {
           <a href={(isMonuments || isBlog) ? './#approach' : '#approach'} onClick={() => setMenuOpen(false)}>Наш подход</a>
           <a href={(isMonuments || isBlog) ? './#questions' : '#questions'} onClick={() => setMenuOpen(false)}>Вопросы</a>
           <a href="#contacts" onClick={() => setMenuOpen(false)}>Контакты</a>
+          <a className="mobile-menu-phone" href="tel:+78001234567">8-800-123-45-67</a>
         </nav>
+        <a className="header-phone" href="tel:+78001234567">8-800-123-45-67</a>
         <button className="menu-toggle" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <span className="gold-menu-bars" aria-hidden="true"><i /><i /><i /></span>}</button>
       </header>
       <main id="main">
