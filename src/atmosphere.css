@@ -394,3 +394,20 @@ body::before {
   margin-top:4px; border-top:1px solid #c49a5d44;
  }
 }
+/* One brand-gold treatment for navigation and telephone lettering. */
+.site-header .navigation a,
+.site-header .navigation.is-open a,
+.site-header .header-phone {
+ color:#d5ae70;
+ background-image:linear-gradient(180deg,#f6dfae 0%,#d4aa65 24%,#96622d 48%,#edcb89 64%,#ba8746 82%,#e6c18a 100%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 1px #000c);
+}
+.site-header .navigation a:hover,
+.site-header .navigation a:focus-visible,
+.site-header .header-phone:hover,
+.site-header .header-phone:focus-visible {
+ filter:brightness(1.15) drop-shadow(0 1px 1px #000c);
+}
