@@ -449,3 +449,25 @@ body::before {
 .site-header .header-phone:focus-visible {
  color:#a27943; -webkit-text-fill-color:#a27943; filter:none;
 }
+/* Generated lettering preserves sculpted metallic faces and individual highlights. */
+.site-header .navigation a,.site-header .navigation.is-open a,.site-header .header-phone { text-shadow:none; -webkit-text-stroke:0; }
+.nav-lettering { display:block; height:18px; width:auto; filter:brightness(1.65) saturate(.78); }
+.nav-lettering.nav-phone { height:30px; }
+.site-header .navigation a { display:flex; align-items:center; }
+.site-header .navigation .mobile-menu-phone { display:none; }
+@media(min-width:761px) and (max-width:1199px) {
+ .nav-lettering { height:15px; }
+ .nav-lettering.nav-phone { height:23px; }
+}
+@media(max-width:760px) {
+ .site-header .navigation.is-open .mobile-menu-phone { display:flex; }
+ .nav-lettering { height:23px; }
+ .nav-lettering.nav-phone { height:29px; }
+}
+@media(min-width:1200px) and (max-width:1399px) {
+ .site-header { padding-inline:32px; }
+ .site-header .header-wordmark { width:220px; }
+ .site-header .navigation { gap:16px; }
+ .nav-lettering { height:14px; }
+ .nav-lettering.nav-phone { height:24px; }
+}
