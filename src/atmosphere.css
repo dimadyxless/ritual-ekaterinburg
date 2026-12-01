@@ -471,3 +471,14 @@ body::before {
  .nav-lettering { height:14px; }
  .nav-lettering.nav-phone { height:24px; }
 }
+/* All labels are taken from one artwork with the same letter material. */
+.nav-lettering { filter:brightness(1.35) saturate(.72); height:16px; }
+.nav-lettering.nav-phone { height:25px; }
+@media(min-width:761px) and (max-width:1399px) {
+ .nav-lettering { height:13px; }
+ .nav-lettering.nav-phone { height:21px; }
+}
+@media(max-width:760px) {
+ .nav-lettering { height:21px; }
+ .nav-lettering.nav-phone { height:25px; }
+}
