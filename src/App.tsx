@@ -129,7 +129,7 @@ export default function Home() {
           <a href="#">Наверх <ArrowUpRight size={15} /></a>
         </div>
       </footer>
-      <dialog ref={dialog} aria-labelledby="contact-title" className="contact-dialog" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      <dialog ref={dialog} aria-labelledby="contact-title" className={contactTitle === 'Заказать перевозку' ? 'contact-dialog transport-dialog' : 'contact-dialog'} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
         <button className="dialog-close" aria-label="Закрыть" onClick={() => dialog.current?.close()}><X /></button><p className="eyebrow">ЕКАТЕРИНБУРГ</p><h2 id="contact-title">{contactTitle}</h2><p>{contactTitle === 'Заказать памятник' ? 'Расскажите о желаемой форме, материале и оформлении памятника. Если есть, подготовьте фотографию или пример.' : 'Выберите удобный способ связи. Для перевозки подготовьте адрес отправления и место назначения.'}</p><div className="dialog-options"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div><MessageCircle size={23} /><strong>В мессенджере</strong><span>Ссылка будет добавлена</span></div></div><p className="demo-note">Это предварительный макет. Приём обращений станет доступен после добавления контактов компании.</p><button className="button outline" onClick={() => dialog.current?.close()}>Вернуться на сайт</button>
       </dialog>
     </>
