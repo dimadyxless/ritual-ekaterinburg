@@ -544,3 +544,7 @@ body::before {
 @media(max-width:760px) {
  .hero .hero-content { margin-top:-32px; padding-top:0; }
 }
+/* Slightly smaller header wordmark on phones. */
+@media(max-width:760px) {
+ .site-header .header-wordmark { width:min(240px,calc(100% - 60px)); }
+}
