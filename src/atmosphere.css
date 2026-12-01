@@ -535,3 +535,8 @@ body::before {
   object-position:center;
  }
 }
+/* Tighter handoff from the primary action to services on phones. */
+@media(max-width:760px) {
+ .hero .hero-content { padding-bottom:20px; }
+ .hero + .services { padding-top:20px; }
+}
