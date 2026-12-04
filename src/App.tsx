@@ -71,15 +71,15 @@ export default function Home() {
       <header className="site-header">
         <a className="brand header-wordmark" href="./" aria-label="Белореченская 10 — на главную"><img src="./images/header-wordmark.webp" alt="Белореченская 10 — ритуальная служба" /></a>
         <nav id="primary-navigation" aria-label="Основная навигация" className={menuOpen ? 'navigation is-open' : 'navigation'}>
-          <a href="./monuments.html" aria-current={isMonuments ? 'page' : undefined}><img loading="lazy" decoding="async" className="nav-lettering nav-monuments" src="./images/nav-monuments-compact.webp" alt="Памятники" /></a>
-          <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}><img loading="lazy" decoding="async" className="nav-lettering nav-blog" src="./images/nav-blog-compact.webp" alt="Блог" /></a>
-          <a href={(isMonuments || isBlog) ? './#services' : '#services'} onClick={() => setMenuOpen(false)}><img loading="lazy" decoding="async" className="nav-lettering nav-services" src="./images/nav-services-compact.webp" alt="Услуги" /></a>
-          <a href={(isMonuments || isBlog) ? './#approach' : '#approach'} onClick={() => setMenuOpen(false)}><img loading="lazy" decoding="async" className="nav-lettering nav-approach" src="./images/nav-approach-compact.webp" alt="Наш подход" /></a>
-          <a href={(isMonuments || isBlog) ? './#questions' : '#questions'} onClick={() => setMenuOpen(false)}><img loading="lazy" decoding="async" className="nav-lettering nav-questions" src="./images/nav-questions-compact.webp" alt="Вопросы" /></a>
-          <a href="#contacts" onClick={() => setMenuOpen(false)}><img loading="lazy" decoding="async" className="nav-lettering nav-contacts" src="./images/nav-contacts-compact.webp" alt="Контакты" /></a>
-          <a className="mobile-menu-phone" onClick={() => setMenuOpen(false)} href="#contacts" title="Пример номера — рабочий телефон будет добавлен позже"><img loading="lazy" decoding="async" className="nav-lettering nav-phone" src="./images/nav-phone-compact.webp" alt="8-800-123-45-67" /><span className="phone-example">Пример номера</span></a>
+          <a href="./monuments.html" aria-current={isMonuments ? 'page' : undefined}>Памятники</a>
+          <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}>Блог</a>
+          <a href={(isMonuments || isBlog) ? './#services' : '#services'} onClick={() => setMenuOpen(false)}>Услуги</a>
+          <a href={(isMonuments || isBlog) ? './#approach' : '#approach'} onClick={() => setMenuOpen(false)}>Наш подход</a>
+          <a href={(isMonuments || isBlog) ? './#questions' : '#questions'} onClick={() => setMenuOpen(false)}>Вопросы</a>
+          <a href="#contacts" onClick={() => setMenuOpen(false)}>Контакты</a>
+          <a className="mobile-menu-phone" onClick={() => setMenuOpen(false)} href="#contacts" title="Пример номера — рабочий телефон будет добавлен позже"><span className="phone-number">8-800-123-45-67</span><span className="phone-example">Пример номера</span></a>
         </nav>
-        <a className="header-phone" href="#contacts" title="Пример номера — рабочий телефон будет добавлен позже"><img loading="lazy" decoding="async" className="nav-lettering nav-phone" src="./images/nav-phone-compact.webp" alt="8-800-123-45-67" /><span className="phone-example">Пример номера</span></a>
+        <a className="header-phone" href="#contacts" title="Пример номера — рабочий телефон будет добавлен позже"><span className="phone-number">8-800-123-45-67</span><span className="phone-example">Пример номера</span></a>
         <button ref={menuToggle} aria-controls="primary-navigation" className="menu-toggle" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <span className="gold-menu-bars" aria-hidden="true"><i /><i /><i /></span>}</button>
       </header>
       <main id="main">

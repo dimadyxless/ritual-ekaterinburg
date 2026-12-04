@@ -1851,16 +1851,7 @@ button.text-link,
 .header-phone {
   font-family: "Tinos",serif;
   font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  white-space: nowrap;
   text-decoration: none;
-  color: #e4c28b;
-  background: linear-gradient(170deg,#fff0cf 0%,#e6c28a 28%,#aa793e 48%,#f2d69f 65%,#c49a5d 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 1px #000b);
   padding-block: 12px;
 }
 @media (min-width:761px) and (max-width:1199px) {
@@ -1910,42 +1901,36 @@ button.text-link,
     border-top: 1px solid #c49a5d44;
   }
 }
+/* Approved accessible lettering: calm bronze, live Tinos text. */
 .site-header .navigation a,
 .site-header .navigation.is-open a,
 .site-header .header-phone {
-  background-image: linear-gradient(180deg,#f6dfae 0%,#d4aa65 24%,#96622d 48%,#edcb89 64%,#ba8746 82%,#e6c18a 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-}
-.site-header .navigation a,
-.site-header .navigation.is-open a,
-.site-header .header-phone {
+  font-family: "Tinos", "Times New Roman", serif;
   font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.4;
   background: none;
-  color: #73502c;
-  -webkit-text-fill-color: #73502c;
-  filter: none;
-}
-.site-header .header-phone {
-  letter-spacing: 1.2px;
-}
-.site-header .navigation a:hover,
-.site-header .navigation a:focus-visible,
-.site-header .header-phone:hover,
-.site-header .header-phone:focus-visible {
-  color: #a27943;
-  -webkit-text-fill-color: #a27943;
-  filter: none;
-}
-.site-header .navigation a,
-.site-header .navigation.is-open a,
-.site-header .header-phone {
+  color: #e0c397;
+  -webkit-text-fill-color: currentColor;
   text-shadow: none;
   -webkit-text-stroke: 0;
+  filter: none;
 }
-.nav-lettering {
-  display: block;
-  width: auto;
+.site-header .navigation a:hover,
+.site-header .header-phone:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.phone-number {
+  font-size: 1.6875rem;
+  letter-spacing: .025em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width:760px) {
+  .site-header .navigation.is-open a { font-size: 1.25rem; }
+  .phone-number { font-size: 1.625rem; }
 }
 .site-header .navigation a {
   display: flex;
@@ -1968,29 +1953,6 @@ button.text-link,
   }
   .site-header .navigation {
     gap: 16px;
-  }
-}
-.nav-lettering {
-  filter: brightness(1.35) saturate(.72);
-  height: 16px;
-}
-.nav-lettering.nav-phone {
-  height: 25px;
-}
-@media (min-width:761px) and (max-width:1399px) {
-  .nav-lettering {
-    height: 13px;
-  }
-  .nav-lettering.nav-phone {
-    height: 21px;
-  }
-}
-@media (max-width:760px) {
-  .nav-lettering {
-    height: 21px;
-  }
-  .nav-lettering.nav-phone {
-    height: 25px;
   }
 }
 @media (min-width:761px) and (max-width:1199px) {
@@ -2590,4 +2552,14 @@ main p,
   .steps article {
     grid-template-columns: 35px minmax(0,1fr);
   }
+}
+
+/* Let enlarged navigation text wrap without covering the wordmark or phone. */
+@media (min-width:761px) {
+  .site-header { flex-wrap: wrap; height: auto; }
+  .site-header .navigation { position: static; transform: none; flex-wrap: wrap; white-space: normal; }
+}
+@media (min-width:1200px) {
+  .site-header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 24px; }
+  .site-header .navigation { justify-content: center; }
 }
