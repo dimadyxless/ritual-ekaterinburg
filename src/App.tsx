@@ -71,7 +71,7 @@ export default function Home() {
       <header className="site-header">
         <a className="brand header-wordmark" href="./" aria-label="Белореченская 10 — на главную"><img src="./images/header-wordmark.webp" alt="Белореченская 10 — ритуальная служба" /></a>
         <nav id="primary-navigation" aria-label="Основная навигация" className={menuOpen ? 'navigation is-open' : 'navigation'}>
-          <a href="./monuments.html"><img loading="lazy" decoding="async" className="nav-lettering nav-monuments" src="./images/nav-monuments-compact.webp" alt="Памятники" /></a>
+          <a href="./monuments.html" aria-current={isMonuments ? 'page' : undefined}><img loading="lazy" decoding="async" className="nav-lettering nav-monuments" src="./images/nav-monuments-compact.webp" alt="Памятники" /></a>
           <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}><img loading="lazy" decoding="async" className="nav-lettering nav-blog" src="./images/nav-blog-compact.webp" alt="Блог" /></a>
           <a href={(isMonuments || isBlog) ? './#services' : '#services'} onClick={() => setMenuOpen(false)}><img loading="lazy" decoding="async" className="nav-lettering nav-services" src="./images/nav-services-compact.webp" alt="Услуги" /></a>
           <a href={(isMonuments || isBlog) ? './#approach' : '#approach'} onClick={() => setMenuOpen(false)}><img loading="lazy" decoding="async" className="nav-lettering nav-approach" src="./images/nav-approach-compact.webp" alt="Наш подход" /></a>
@@ -158,7 +158,7 @@ export default function Home() {
             <h3>О компании</h3>
             <a href="./#approach">Наш подход</a>
             <a href="./#services">Услуги</a>
-            <a href="./monuments.html">Памятники</a>
+            <a href="./monuments.html" aria-current={isMonuments ? 'page' : undefined}>Памятники</a>
           <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}>Блог</a>
             <a href="./#questions">Частые вопросы</a>
             <a href="#contacts">Контакты</a>
