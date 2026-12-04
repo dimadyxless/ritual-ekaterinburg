@@ -568,3 +568,32 @@ body::before {
  .messenger-icons-card .social-label { font-size:14px; }
 }
 body:has(.contact-dialog[open]) { overflow:hidden; }
+/* Semantic brand roles: restrained bronze surfaces and clear cream actions. */
+:root {
+ --action-ink:#302519;
+ --action-border:#a47b42;
+ --surface-ink:#f3e7d4;
+ --surface-muted:#e0cbb0;
+ --focus-light:#f5ddb1;
+ --focus-dark:#302519;
+}
+.button,button.text-link,.footer-column > button,.service .service-action,
+.button:hover,button.text-link:hover,.footer-column > button:hover,.service:hover .service-action {
+ color:var(--action-ink);
+}
+button.text-link svg,.button svg { color:currentColor; }
+.service p,.steps p,.faq-list details p,.contact-dialog > p { color:var(--surface-ink); }
+.contact-unavailable,.phone-example { color:var(--surface-muted); }
+.button:active,button.text-link:active,.footer-column > button:active {
+ background:#dec097; color:var(--action-ink); border-color:var(--action-border);
+}
+a:focus-visible,button:focus-visible,summary:focus-visible {
+ outline:2px solid var(--focus-light); outline-offset:3px;
+ box-shadow:0 0 0 3px var(--focus-dark);
+}
+::selection { color:#211e18; background:#e5ceaa; }
+.contact-dialog { scrollbar-color:#a98b63 #211e18; }
+@media(forced-colors:active) {
+ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid Highlight; box-shadow:none; }
+}
+.faq-section button.text-link,.faq-section button.text-link:hover,.faq-section button.text-link:active { color:var(--action-ink); }
