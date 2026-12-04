@@ -220,7 +220,7 @@ body::before {
 .contact-dialog.transport-dialog { width:min(660px,calc(100% - 32px)); background:#191815; isolation:isolate; }
 .transport-dialog::before {
  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
- background:linear-gradient(180deg,#19181588 0%,#19181522 40%,#191815aa 72%,#191815 100%),url('../public/images/transport-fords-clean.webp') center 60px / 100% auto no-repeat;
+ background:linear-gradient(180deg,#19181588 0%,#19181522 40%,#191815aa 72%,#191815 100%),none center 60px / 100% auto no-repeat;
  opacity:.6;
 }
 .transport-dialog .dialog-options { margin-top:100px; }
@@ -236,7 +236,7 @@ body::before {
  .transport-dialog .dialog-options strong { font-size:15px; }
  .transport-dialog .button.outline { width:100%; }
 }
-.transport-dialog::before { inset:60px 0 auto; aspect-ratio:3/2; background:url('../public/images/transport-fords-clean.webp') center / contain no-repeat; opacity:.5; mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 82%,transparent); }
+.transport-dialog::before { inset:60px 0 auto; aspect-ratio:3/2; background:none center / contain no-repeat; opacity:.5; mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 82%,transparent); }
 @media(max-width:760px) { .transport-dialog::before { top:115px; background-position:center; } .transport-dialog .dialog-options { margin-top:90px; } }
 
 /* Keep transport contact choices below the photo and explanatory note. */
