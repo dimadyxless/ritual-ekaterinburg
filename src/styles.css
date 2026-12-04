@@ -1507,7 +1507,7 @@ button.text-link,
     font-size: 32px;
   }
   .transport-dialog .dialog-options {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0,1fr) minmax(176px,1.3fr);
     gap: 10px;
   }
   .transport-dialog .dialog-options > div {
@@ -2224,7 +2224,7 @@ button.text-link,
   }
 }
 @media (max-width:359px) {
-  .transport-contact-cards {
+  .transport-dialog .transport-contact-cards {
     grid-template-columns: 1fr;
   }
 }
