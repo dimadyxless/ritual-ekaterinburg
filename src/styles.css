@@ -738,7 +738,7 @@ h1 {
 }
 @media (max-width: 760px) {
   .site-header {
-    height: 100px;
+    height: 72px;
     padding-inline: 16px;
     gap: 8px;
   }
@@ -1853,7 +1853,7 @@ button.text-link,
   }
   .site-header .navigation.is-open {
     top: 100%;
-    max-height: calc(100dvh - 100px);
+    max-height: calc(100dvh - 72px);
     overflow-y: auto;
   }
   .site-header .navigation.is-open .mobile-menu-phone {
@@ -2460,7 +2460,7 @@ summary svg,
   justify-content: flex-start;
 }
 .site-header .navigation a[aria-current="page"] {
-  box-shadow: inset 0 -1px 0 #d3b182;
+  text-decoration-thickness: 1px;
 }
 .footer-column > a[aria-current="page"] {
   text-decoration: underline;
