@@ -69,7 +69,6 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main">Перейти к содержанию</a>
       <header className="site-header">
-        <a className="brand header-wordmark" href="./" aria-label="Белореченская 10 — на главную"><img src="./images/header-wordmark.webp" alt="Белореченская 10 — ритуальная служба" /></a>
         <nav id="primary-navigation" aria-label="Основная навигация" className={menuOpen ? 'navigation is-open' : 'navigation'}>
           <a href="./monuments.html" aria-current={isMonuments ? 'page' : undefined}>Памятники</a>
           <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}>Блог</a>
