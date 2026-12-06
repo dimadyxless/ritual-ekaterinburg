@@ -2537,8 +2537,8 @@ main p,
   .site-header .menu-toggle { margin-left: auto; }
 }
 
-/* Illustrated transport card: text and photographic scene share one surface. */
-.service.service-transport {
+/* Illustrated service cards: text and photographic scene share one surface. */
+.service.service-illustrated {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -2550,7 +2550,7 @@ main p,
   background: #514334;
   align-items: flex-start;
 }
-.service-transport-image {
+.service-illustrated-image {
   position: absolute;
   inset: 0 0 0 auto;
   width: 75%;
@@ -2559,7 +2559,7 @@ main p,
   object-position: center 65%;
   z-index: -2;
 }
-.service.service-transport::before {
+.service.service-illustrated::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -2567,9 +2567,9 @@ main p,
   z-index: -1;
   pointer-events: none;
 }
-.service.service-transport h3,
-.service.service-transport p { width: 46%; max-width: 32ch; }
-.service.service-transport .service-action {
+.service.service-illustrated h3,
+.service.service-illustrated p { width: 46%; max-width: 32ch; }
+.service.service-illustrated .service-action {
   width: auto;
   min-height: 44px;
   background: none;
@@ -2579,13 +2579,13 @@ main p,
   color: var(--surface-ink);
 }
 @media (max-width:760px) {
-  .service.service-transport { padding: 20px; min-height: 220px; min-width: 0; width: 100%; }
-  .service.service-transport h3,
-  .service.service-transport p { width: 62%; }
-  .service.service-transport p { font-size: 1rem; line-height: 1.4; margin-top: 12px; min-height: 0; hyphens: none; }
-  .service.service-transport .service-action { margin-top: 12px; }
-  .service-transport-image { width: 100%; object-fit: contain; object-position: right center; }
-  .service.service-transport::before {
+  .service.service-illustrated { padding: 20px; min-height: 260px; min-width: 0; width: 100%; }
+  .service.service-illustrated h3,
+  .service.service-illustrated p { width: 62%; }
+  .service.service-illustrated p { font-size: 1rem; line-height: 1.4; margin-top: 12px; min-height: 0; hyphens: none; }
+  .service.service-illustrated .service-action { margin-top: 12px; }
+  .service-illustrated-image { width: 100%; object-fit: contain; object-position: right center; }
+  .service.service-illustrated::before {
     background: linear-gradient(90deg, #514334 0%, #514334f5 25%, #514334d9 43%, #51433466 65%, transparent 100%);
   }
 }
@@ -2605,7 +2605,7 @@ main p,
   border-radius: 16px;
   overflow: hidden;
 }
-.service-grid .service:not(.service-transport) {
+.service-grid .service:not(.service-illustrated) {
   background: var(--marble-base) url('/images/dark-gold-marble.webp') center / cover;
   grid-column: auto;
 }
@@ -2613,3 +2613,7 @@ main p,
   .service-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
 }
 
+
+@media (max-width:359px) {
+  .service.service-illustrated { min-height: 300px; }
+}

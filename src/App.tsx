@@ -128,7 +128,7 @@ export default function Home() {
 
         <section className="services section atmosphere-section" id="services">
           <div className="section-heading"><div><h2>Возьмём на себя<br /><em>организационные заботы</em></h2></div><p className="section-intro">Вы можете обратиться за отдельной услугой<br />или обсудить организацию прощания целиком.</p></div>
-          <div className="service-grid">{services.map(({ title, text, icon: Icon }, index) => <button className={index === 0 ? "service service-transport" : "service"} key={title} onClick={() => openContact(index === 0)}>{index === 0 ? <img className="service-transport-image" src="./images/service-transport.webp" alt="" loading="lazy" width="1200" height="800" /> : <Icon className="service-icon" size={32} strokeWidth={1.1} />}<h3>{title}</h3><p>{text}</p><span className="service-action">Обсудить услугу <ArrowUpRight size={18} /></span></button>)}</div>
+          <div className="service-grid">{services.map(({ title, text, icon: Icon }, index) => <button className={index < 2 ? "service service-illustrated" : "service"} key={title} onClick={() => openContact(index === 0)}>{index < 2 ? <img className="service-illustrated-image" src={index === 0 ? "./images/service-transport.webp" : "./images/service-farewell.webp"} alt="" loading="lazy" width="1200" height="800" /> : <Icon className="service-icon" size={32} strokeWidth={1.1} />}<h3>{title}</h3><p>{text}</p><span className="service-action">Обсудить услугу <ArrowUpRight size={18} /></span></button>)}</div>
         </section>
 
 
