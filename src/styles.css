@@ -2579,7 +2579,7 @@ main p,
   color: var(--surface-ink);
 }
 @media (max-width:760px) {
-  .service.service-transport { padding: 20px; min-height: 220px; aspect-ratio: 1.65; }
+  .service.service-transport { padding: 20px; min-height: 220px; min-width: 0; width: 100%; }
   .service.service-transport h3,
   .service.service-transport p { width: 62%; }
   .service.service-transport p { font-size: 1rem; line-height: 1.4; margin-top: 12px; min-height: 0; hyphens: none; }
@@ -2612,3 +2612,4 @@ main p,
 @media (max-width:760px) {
   .service-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
 }
+
