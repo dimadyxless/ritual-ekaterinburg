@@ -2843,7 +2843,7 @@ html[data-card-variant=whole] .inline-contact-options {
   grid-template-columns: 1fr 1.4fr;
 }
 html[data-card-variant=whole] .inline-contact-options > div {
-  background: #211e18b8;
+  background: #514334;
 }
 html[data-card-variant=whole] .inline-socials {
   border: 0;
@@ -2851,7 +2851,7 @@ html[data-card-variant=whole] .inline-socials {
   background: none;
 }
 html[data-card-variant=whole] .inline-socials button {
-  background: #211e18b8;
+  background: #514334;
   border-color: var(--accent-border);
 }
 html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 300ms cubic-bezier(.22,1,.36,1), opacity 200ms ease; }
