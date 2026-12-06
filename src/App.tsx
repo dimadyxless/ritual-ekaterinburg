@@ -69,7 +69,7 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main">Перейти к содержанию</a>
       <header className="site-header">
-        <button className="header-assistance" onClick={() => openContact('svo')}>Помощь в захоронении участников СВО</button>
+        <button className="header-assistance" onClick={() => openContact('svo')}><span>Помощь в захоронении участников СВО</span><ArrowUpRight size={18} aria-hidden="true" /></button>
         <nav id="primary-navigation" aria-label="Основная навигация" className={menuOpen ? 'navigation is-open' : 'navigation'}>
           <a href="./monuments.html" aria-current={isMonuments ? 'page' : undefined}>Памятники</a>
           <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}>Блог</a>

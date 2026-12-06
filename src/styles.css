@@ -2628,21 +2628,30 @@ main p,
 
 .header-assistance {
   appearance: none;
-  background: none;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(224,195,151,.08);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  transition: background .18s ease, border-color .18s ease;
   color: var(--navigation-ink);
   font: 400 1.125rem/1.35 "Tinos", "Times New Roman", serif;
   text-align: left;
   text-wrap: balance;
-  padding: 8px 0;
+  padding: 10px 14px;
   min-height: 44px;
   max-width: 290px;
 }
-.header-assistance:hover { text-decoration: underline; text-underline-offset: 5px; }
+.header-assistance svg { flex-shrink: 0; }
+.header-assistance:hover { background: rgba(224,195,151,.16); border-color: var(--navigation-ink); }
+.header-assistance:active { background: rgba(224,195,151,.22); }
+.header-assistance:focus-visible { outline: 2px solid var(--navigation-ink); outline-offset: 4px; }
 @media (min-width:1200px) {
   .header-assistance { grid-column: 1; grid-row: 1; }
 }
 @media (max-width:760px) {
   .header-assistance { max-width: min(280px, calc(100% - 60px)); font-size: 1rem; }
-  .site-header { height: auto; min-height: 72px; }
+  .site-header { height: auto; min-height: 88px; padding-block: 8px; }
 }
