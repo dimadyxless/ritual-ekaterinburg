@@ -2686,3 +2686,193 @@ main p,
 @media (max-width:359px) {
   .approach-copy > .service.monument-order { min-height: 300px; }
 }
+
+/* Local prototype: inline expansion, shared by all four service cards. */
+.expandable-service { grid-column: 1 / -1; min-width: 0; border: 1px solid var(--accent-border); border-radius: 16px; overflow: hidden; background: #514334; scroll-margin-top: 16px; }
+.expandable-service > .service.service-illustrated { width: 100%; border: 0; border-radius: 0; }
+.expandable-service .service-action svg { transition: transform 300ms ease; }
+.expandable-service.is-expanded .service-action svg { transform: rotate(180deg); }
+.service-reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 300ms cubic-bezier(.22,1,.36,1), opacity 220ms ease; }
+.is-expanded > .service-reveal { grid-template-rows: 1fr; opacity: 1; }
+.service-reveal-clip { min-height: 0; overflow: hidden; }
+.service-reveal-content { padding: 28px 36px; border-top: 1px solid #c49b5950; background: var(--marble-base) url('/images/dark-gold-marble.webp') center / cover; color: var(--surface-ink); }
+.service-reveal-content h4 { font-size: 24px; font-weight: 400; margin: 0 0 12px; }
+.service-reveal-content > p { max-width: 65ch; }
+.inline-contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.inline-contact-options > div { border: 1px solid var(--accent-border); border-radius: 12px; padding: 16px; }
+.inline-contact-options > div:first-child { display: flex; flex-direction: column; gap: 8px; }
+.inline-socials { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.inline-socials button { display: flex; align-items: center; gap: 8px; min-height: 44px; background: transparent; color: var(--surface-ink); border: 1px solid #c49b5950; border-radius: 8px; padding: 8px; cursor: not-allowed; }
+.approach-copy > .expandable-service { grid-column: 1 / -1; width: 100%; }
+@media (max-width:760px) { .service-reveal-content { padding: 24px 20px; } .inline-contact-options { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion:reduce) { .service-reveal, .expandable-service .service-action svg { transition: none; } }
+
+/* Local comparison controls are only mounted with ?preview. */
+.card-preview-controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: max-content; max-width: calc(100% - 24px); padding: 10px; border: 1px solid var(--accent-border); border-radius: 12px; background: #211e18; box-shadow: 0 8px 24px #0006; }
+.card-preview-controls > span { width: 100%; text-align: center; color: var(--surface-muted); font-size: 13px; }
+.card-preview-controls button { min-height: 44px; padding: 6px 12px; background: transparent; color: var(--navigation-ink); border: 1px solid var(--accent-border); border-radius: 8px; }
+.card-preview-controls button[aria-pressed=true] { background: #ead1ab; color: #302519; }
+html[data-card-variant=focus] .expandable-service { transition: opacity 300ms ease, box-shadow 300ms ease; }
+html[data-card-variant=focus] .service-grid:has(.is-expanded) .expandable-service:not(.is-expanded) { opacity: .48; }
+html[data-card-variant=focus] .expandable-service.is-expanded { box-shadow: 0 16px 36px #211e1866; }
+html[data-card-variant=focus] .service-reveal { transition-duration: 420ms; }
+html[data-card-variant=spread] .service-reveal-content { background: #514334; }
+@media (min-width:1000px) {
+  html[data-card-variant=spread] .expandable-service.is-expanded { display: grid; grid-template-columns: 1fr 1fr; }
+  html[data-card-variant=spread] .expandable-service.is-expanded > .service { grid-column: 1; height: 100%; }
+  html[data-card-variant=spread] .expandable-service.is-expanded > .service-reveal { grid-column: 2; }
+  html[data-card-variant=spread] .service-reveal-content { border-top: 0; border-left: 1px solid #c49b5950; height: 100%; }
+  html[data-card-variant=spread] .inline-contact-options { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion:reduce) { html[data-card-variant] .expandable-service, html[data-card-variant] .service-reveal { transition: none; } }
+
+/* UI UX Pro Max: restrained disclosure, stationary image, reduced-motion support. */
+html[data-card-variant=calm] .service-reveal {
+  transition: grid-template-rows 280ms cubic-bezier(.22,1,.36,1);
+  opacity: 1;
+}
+html[data-card-variant=calm] .service-reveal-content {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 140ms ease, transform 180ms ease-out;
+}
+html[data-card-variant=calm] .is-expanded .service-reveal-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 80ms;
+}
+html[data-card-variant=calm] .service-action svg { transition: transform 180ms ease-out; }
+@media (prefers-reduced-motion:reduce) {
+  html[data-card-variant=calm] .service-reveal,
+  html[data-card-variant=calm] .service-reveal-content,
+  html[data-card-variant=calm] .service-action svg { transition: none; transform: none; }
+}
+
+/* Emil-inspired alternatives: internal panel motion, stable surrounding layout. */
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .expandable-service { position: relative; }
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal {
+  position: absolute; inset: 0; z-index: 4; display: block;
+  pointer-events: none; visibility: hidden;
+  transition: transform 300ms cubic-bezier(.32,.72,0,1), opacity 200ms ease, visibility 300ms;
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal-clip { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal-content { min-height: 100%; padding: 20px; border: 0; }
+html[data-card-variant=slide] .service-reveal { transform: translateX(100%); opacity: 1; }
+html[data-card-variant=dissolve] .service-reveal { transform: scale(.97); opacity: 0; }
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .is-expanded .service-reveal { transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
+.service-back { min-height: 44px; margin-bottom: 12px; padding: 8px 12px; background: transparent; color: var(--navigation-ink); border: 1px solid var(--accent-border); border-radius: 8px; }
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .is-expanded > .service { visibility: hidden; transition: visibility 300ms; }
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .inline-contact-options { margin-top: 16px; }
+.expandable-service[data-keyboard=true] .service-reveal { transition: none !important; }
+.card-preview-controls { max-width: min(660px, calc(100% - 24px)); }
+@media (prefers-reduced-motion:reduce) {
+ html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal { transition: none; transform: none; }
+}
+
+/* Let alternate faces determine the open card height; avoid nested scrolling. */
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .expandable-service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .expandable-service > .service {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  align-self: stretch;
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .is-expanded .service-reveal {
+  grid-template-rows: 1fr;
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal-clip {
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal-content {
+  min-height: 0;
+  padding: clamp(20px, 3vw, 32px);
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-back {
+  max-width: 100%;
+  text-align: left;
+  line-height: 1.4;
+  white-space: normal;
+}
+html:is([data-card-variant=slide],[data-card-variant=dissolve]) .service-reveal-content > p {
+  hyphens: none;
+}
+
+/* Whole card: one continuous photographic surface, no secondary form panel. */
+html[data-card-variant=whole] .expandable-service {
+  position: relative;
+  isolation: isolate;
+  background: #514334;
+}
+html[data-card-variant=whole] .expandable-service > .service.service-illustrated {
+  position: static;
+  isolation: auto;
+  background: transparent;
+  overflow: visible;
+}
+html[data-card-variant=whole] .service-illustrated-image {
+  z-index: -2;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  width: 65%;
+  max-width: none;
+}
+html[data-card-variant=whole] .service.service-illustrated::before {
+  z-index: -1;
+  background: linear-gradient(90deg,#514334 0%,#514334f5 35%,#51433499 65%,#51433440 100%);
+}
+html[data-card-variant=whole] .service-reveal-content {
+  background: transparent;
+  border: 0;
+  padding-top: 0;
+}
+html[data-card-variant=whole] .inline-contact-options {
+  margin-top: 0;
+  max-width: 650px;
+  grid-template-columns: 1fr 1.4fr;
+}
+html[data-card-variant=whole] .inline-contact-options > div {
+  background: #211e18b8;
+}
+html[data-card-variant=whole] .inline-socials {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+html[data-card-variant=whole] .inline-socials button {
+  background: #211e18b8;
+  border-color: var(--accent-border);
+}
+html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 300ms cubic-bezier(.22,1,.36,1), opacity 200ms ease; }
+@media (max-width:760px) {
+ html[data-card-variant=whole] .service-illustrated-image { width: 100%; object-fit: contain; object-position: right top; }
+ html[data-card-variant=whole] .inline-contact-options { grid-template-columns: 1fr; gap: 12px; }
+ html[data-card-variant=whole] .inline-contact-options > div:first-child { flex-direction: row; align-items: center; flex-wrap: wrap; }
+ html[data-card-variant=whole] .inline-contact-options > div:first-child > span { width: 100%; }
+}
+@media (prefers-reduced-motion:reduce) { html[data-card-variant=whole] .service-reveal { transition: none; } }
+
+.inline-social-icon { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 7px; }
+.inline-social-icon img { display: block; width: 20px; height: 20px; }
+.inline-social-icon.icon-max img { width: 28px; height: 28px; }
+.inline-social-icon.icon-vk { background: #0077ff; }
+.inline-social-icon.icon-telegram { background: #27a7e7; border-radius: 50%; }
+.inline-social-icon.icon-whatsapp { background: #25d366; border-radius: 50%; }
+.inline-social-icon:not(.icon-max) img { filter: brightness(0) invert(1); }
+
+/* Full-color marks: no extra tile or inverted silhouette. */
+.inline-social-icon.icon-vk,
+.inline-social-icon.icon-telegram { background: transparent; }
+.inline-social-icon.icon-vk img,
+.inline-social-icon.icon-telegram img { width: 28px; height: 28px; filter: none; }

@@ -16,6 +16,7 @@ const questions = [
 ];
 
 export default function Home() {
+  useEffect(() => { document.documentElement.dataset.cardVariant = 'whole'; return () => { delete document.documentElement.dataset.cardVariant; }; }, []);
   const isBlog = window.location.pathname.endsWith('/blog.html');
   const isMonuments = window.location.pathname.endsWith('/monuments.html');
   const dialog = useRef<HTMLDialogElement>(null);
@@ -63,6 +64,28 @@ export default function Home() {
     setMenuOpen(false);
     resetClosing();
     if (!dialog.current?.open) dialog.current?.showModal();
+  }
+
+  const [expandedService, setExpandedService] = useState<number | null>(null);
+  function serviceCard(title: string, text: string, image: string, index: number) {
+    const expanded = expandedService === index;
+    return <article key={title} className={'expandable-service' + (index === 3 ? ' monument-order' : '') + (expanded ? ' is-expanded' : '')}>
+      <button className="service service-illustrated" aria-expanded={expanded} aria-controls={'service-panel-' + index} onClick={(event) => {
+        event.currentTarget.parentElement?.setAttribute('data-keyboard', String(event.detail === 0));
+        setExpandedService(expanded ? null : index);
+
+      }}>
+        <img className="service-illustrated-image" src={'./images/' + image} alt="" loading="lazy" width="1200" height="800" />
+        <h3>{title}</h3><p>{text}</p><span className="service-action">{expanded ? 'Свернуть' : 'Подробнее'} <ChevronDown size={18} /></span>
+      </button>
+      <div id={'service-panel-' + index} className="service-reveal" inert={!expanded} aria-hidden={!expanded}>
+        <div className="service-reveal-clip"><div className="service-reveal-content">
+          <div className="inline-contact-options"><div><Phone size={22} /><strong>По телефону</strong><span>Номер будет добавлен</span></div>
+          <div className="inline-socials">{[['max','MAX'],['vk','VK'],['telegram','Telegram'],['whatsapp','WhatsApp']].map(([id,label]) => <button key={id} disabled title="Ссылка пока не добавлена"><span className={"inline-social-icon icon-" + id}><img src={'./images/social-'+id+(id === 'max' ? '-white' : ['vk','telegram'].includes(id) ? '-color' : '')+'.svg'} width="24" height="24" alt="" /></span>{label}</button>)}</div></div>
+          <p className="contact-unavailable">Контакты компании пока не добавлены.</p>
+        </div></div>
+      </div>
+    </article>;
   }
 
   return (
@@ -129,12 +152,12 @@ export default function Home() {
 
         <section className="services section atmosphere-section" id="services">
           <div className="section-heading"><div><h2>Возьмём на себя<br /><em>организационные заботы</em></h2></div><p className="section-intro">Вы можете обратиться за отдельной услугой<br />или обсудить организацию прощания целиком.</p></div>
-          <div className="service-grid">{services.map(({ title, text, image }, index) => <button className="service service-illustrated" key={title} onClick={() => openContact(index === 0)}><img className="service-illustrated-image" src={"./images/" + image} alt="" loading="lazy" width="1200" height="800" /><h3>{title}</h3><p>{text}</p><span className="service-action">Обсудить услугу <ArrowUpRight size={18} /></span></button>)}</div>
+          <div className="service-grid">{services.map(({ title, text, image }, index) => serviceCard(title, text, image, index))}</div>
         </section>
 
 
         <section className="approach section" id="approach">
-          <div className="approach-copy"><p className="eyebrow">ПАМЯТНИКИ</p><h2>Сохраним память<br /><em>о дорогом человеке</em></h2><p className="body-copy">Обсудим памятник, который отразит ваши чувства и память о близком. Поможем определиться с формой, материалом и оформлением, согласуем детали и стоимость.</p><ul className="principles"><li><Check size={17} /><div><h3>Форма и материал</h3><p>Рассмотрим ваши пожелания к внешнему виду и размерам памятника.</p></div></li><li><Check size={17} /><div><h3>Портрет и памятная надпись</h3><p>Обсудим фотографию, имя, даты и слова, которые важно сохранить.</p></div></li><li><Check size={17} /><div><h3>Согласование деталей</h3><p>Стоимость, сроки и условия установки уточним до оформления заказа.</p></div></li></ul><button className="service service-illustrated monument-order" onClick={() => openContact('monument')}><img className="service-illustrated-image" src="./images/service-monuments.webp" alt="" loading="lazy" width="1200" height="800" /><h3>Памятники</h3><p>Поможем выбрать форму, материал и оформление.</p><span className="service-action">Заказать памятник <ArrowUpRight size={18} /></span></button></div>
+          <div className="approach-copy"><p className="eyebrow">ПАМЯТНИКИ</p><h2>Сохраним память<br /><em>о дорогом человеке</em></h2><p className="body-copy">Обсудим памятник, который отразит ваши чувства и память о близком. Поможем определиться с формой, материалом и оформлением, согласуем детали и стоимость.</p><ul className="principles"><li><Check size={17} /><div><h3>Форма и материал</h3><p>Рассмотрим ваши пожелания к внешнему виду и размерам памятника.</p></div></li><li><Check size={17} /><div><h3>Портрет и памятная надпись</h3><p>Обсудим фотографию, имя, даты и слова, которые важно сохранить.</p></div></li><li><Check size={17} /><div><h3>Согласование деталей</h3><p>Стоимость, сроки и условия установки уточним до оформления заказа.</p></div></li></ul>{serviceCard('Памятники', 'Поможем выбрать форму, материал и оформление.', 'service-monuments.webp', 3)}</div>
         </section>
         <section className="steps-section section atmosphere-section"><div className="container"><p className="eyebrow">С ЧЕГО НАЧАТЬ</p><h2>Вам достаточно <em>связаться с нами</em></h2><div className="steps"><article><span className="step-number">01</span><h3>Расскажите о ситуации</h3><p>Позвоните или напишите.<br />Начнём с того, какая помощь нужна.</p></article><article><span className="step-number">02</span><h3>Обсудим детали</h3><p>Уточним пожелания, адреса,<br />сроки и состав услуг.</p></article><article><span className="step-number">03</span><h3>Согласуем порядок работы</h3><p>Определим стоимость<br />и последовательность действий.</p></article></div></div></section>
 
