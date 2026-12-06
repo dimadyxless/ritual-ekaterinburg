@@ -2674,3 +2674,15 @@ main p,
 }
 .header-assistance span { position: relative; flex: 1; text-wrap: nowrap; }
 .header-assistance svg { position: relative; }
+
+.approach-copy > .service.monument-order {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 290px;
+}
+@media (max-width:760px) {
+  .approach-copy > .service.monument-order { min-height: 260px; }
+}
+@media (max-width:359px) {
+  .approach-copy > .service.monument-order { min-height: 300px; }
+}
