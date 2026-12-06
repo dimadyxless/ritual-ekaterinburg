@@ -2627,6 +2627,9 @@ main p,
 }
 
 .header-assistance {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -2655,3 +2658,18 @@ main p,
   .header-assistance { max-width: min(280px, calc(100% - 60px)); font-size: 1rem; }
   .site-header { height: auto; min-height: 88px; padding-block: 8px; }
 }
+
+/* Approved tricolor accent fades into the marble behind the label. */
+.header-assistance::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 40%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #d6d1c6 0%, #d6d1c6 25%, #314c83 39%, #314c83 59%, #922e32 75%, #922e32 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #0009 55%, #000 100%);
+  opacity: .7;
+}
+.header-assistance span { position: relative; }
+.header-assistance svg { position: relative; }
