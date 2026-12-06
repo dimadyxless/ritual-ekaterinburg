@@ -2536,3 +2536,54 @@ main p,
 @media (max-width:760px) {
   .site-header .menu-toggle { margin-left: auto; }
 }
+
+/* Illustrated transport card: text and photographic scene share one surface. */
+.service.service-transport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-column: 1 / -1;
+  min-height: 290px;
+  padding: 36px;
+  border: 1px solid var(--accent-border);
+  border-radius: 16px;
+  background: #514334;
+  align-items: flex-start;
+}
+.service-transport-image {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 75%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+  z-index: -2;
+}
+.service.service-transport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #514334 0%, #514334 22%, #514334ed 38%, #51433480 54%, transparent 76%);
+  z-index: -1;
+  pointer-events: none;
+}
+.service.service-transport h3,
+.service.service-transport p { width: 46%; max-width: 32ch; }
+.service.service-transport .service-action {
+  width: auto;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 8px 0;
+  color: var(--surface-ink);
+}
+@media (max-width:760px) {
+  .service.service-transport { padding: 24px 20px; min-height: 265px; }
+  .service.service-transport h3,
+  .service.service-transport p { width: 58%; }
+  .service-transport-image { width: 100%; object-position: 64% center; }
+  .service.service-transport::before {
+    background: linear-gradient(90deg, #514334 0%, #514334f5 25%, #514334d9 43%, #51433466 65%, transparent 100%);
+  }
+}
