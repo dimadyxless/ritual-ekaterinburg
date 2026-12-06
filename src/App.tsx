@@ -152,6 +152,9 @@ export default function Home() {
 
         <section className="services section atmosphere-section" id="services">
           <div className="section-heading"><div><h2>Возьмём на себя<br /><em>организационные заботы</em></h2></div><p className="section-intro">Вы можете обратиться за отдельной услугой<br />или обсудить организацию прощания целиком.</p></div>
+          <aside className="family-support-note" aria-label="Помощь семьям">
+            <p><strong>Захоронение детей до 16 лет — бесплатно.</strong><span>Расходы берёт на себя наша организация.</span></p>
+          </aside>
           <div className="service-grid">{services.map(({ title, text, image }, index) => serviceCard(title, text, image, index))}</div>
         </section>
 

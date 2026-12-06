@@ -2876,3 +2876,20 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
 .inline-social-icon.icon-telegram { background: transparent; }
 .inline-social-icon.icon-vk img,
 .inline-social-icon.icon-telegram img { width: 28px; height: 28px; filter: none; }
+
+/* A quiet, prominent statement of support, before the service cards. */
+.family-support-note {
+  margin: 0 0 24px;
+  padding: 22px 26px;
+  border: 1px solid var(--accent-border);
+  border-left: 3px solid var(--accent-border);
+  border-radius: 12px;
+  background: #514334;
+  color: var(--surface-ink);
+}
+.family-support-note p { margin: 0; line-height: 1.55; }
+.family-support-note strong { display: block; font-size: clamp(20px, 2vw, 24px); font-weight: 400; }
+.family-support-note span { display: block; margin-top: 6px; font-size: 16px; }
+@media (max-width: 760px) {
+  .family-support-note { padding: 18px 20px; margin-bottom: 20px; }
+}
