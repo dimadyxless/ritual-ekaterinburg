@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" preserveAspectRatio="none">
-<defs><linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" x2="120" spreadMethod="repeat"><stop stop-color="#000" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+<defs><linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" x2="120" spreadMethod="repeat"><stop stop-color="#000" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity=".21"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
 <rect width="120" height="90" fill="#d6d1c6"/>
 <g>
-<path fill="#314c83" d="M-240 30 Q-210 22 -180 30 Q-150 38 -120 30 Q-90 22 -60 30 Q-30 38 0 30 Q30 22 60 30 Q90 38 120 30 Q150 22 180 30 Q210 38 240 30 V90 H-240Z"/>
-<path fill="#922e32" d="M-240 60 Q-210 52 -180 60 Q-150 68 -120 60 Q-90 52 -60 60 Q-30 68 0 60 Q30 52 60 60 Q90 68 120 60 Q150 52 180 60 Q210 68 240 60 V90 H-240Z"/>
+<path fill="#314c83" d="M-240 30 Q-210 16 -180 30 Q-150 44 -120 30 Q-90 16 -60 30 Q-30 44 0 30 Q30 16 60 30 Q90 44 120 30 Q150 16 180 30 Q210 44 240 30 V90 H-240Z"/>
+<path fill="#922e32" d="M-240 60 Q-210 46 -180 60 Q-150 74 -120 60 Q-90 46 -60 60 Q-30 74 0 60 Q30 46 60 60 Q90 74 120 60 Q150 46 180 60 Q210 74 240 60 V90 H-240Z"/>
 <rect x="-240" width="480" height="90" fill="url(#fold)"/>
-<animateTransform attributeName="transform" type="translate" from="0 0" to="120 0" dur="4.8s" repeatCount="indefinite" calcMode="linear"/>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="120 0" dur="5.6s" repeatCount="indefinite" calcMode="linear"/>
 </g>
 </svg>
