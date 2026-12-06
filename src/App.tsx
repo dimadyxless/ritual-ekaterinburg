@@ -57,9 +57,9 @@ export default function Home() {
   }
   const [contactTitle, setContactTitle] = useState('Давайте обсудим, какая помощь нужна');
 
-  function openContact(transport: boolean | 'monument' = false) {
+  function openContact(transport: boolean | 'monument' | 'svo' = false) {
     if (!dialog.current?.open) contactTrigger.current = document.activeElement as HTMLElement;
-    setContactTitle(transport === 'monument' ? 'Заказать памятник' : transport ? 'Заказать перевозку' : 'Давайте обсудим, какая помощь нужна');
+    setContactTitle(transport === 'svo' ? 'Помощь в захоронении участников СВО' : transport === 'monument' ? 'Заказать памятник' : transport ? 'Заказать перевозку' : 'Давайте обсудим, какая помощь нужна');
     setMenuOpen(false);
     resetClosing();
     if (!dialog.current?.open) dialog.current?.showModal();
@@ -69,6 +69,7 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main">Перейти к содержанию</a>
       <header className="site-header">
+        <button className="header-assistance" onClick={() => openContact('svo')}>Помощь в захоронении участников СВО</button>
         <nav id="primary-navigation" aria-label="Основная навигация" className={menuOpen ? 'navigation is-open' : 'navigation'}>
           <a href="./monuments.html" aria-current={isMonuments ? 'page' : undefined}>Памятники</a>
           <a href="./blog.html" aria-current={isBlog ? 'page' : undefined}>Блог</a>
