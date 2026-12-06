@@ -2579,11 +2579,36 @@ main p,
   color: var(--surface-ink);
 }
 @media (max-width:760px) {
-  .service.service-transport { padding: 24px 20px; min-height: 265px; }
+  .service.service-transport { padding: 20px; min-height: 220px; aspect-ratio: 1.65; }
   .service.service-transport h3,
-  .service.service-transport p { width: 58%; }
-  .service-transport-image { width: 100%; object-position: 64% center; }
+  .service.service-transport p { width: 62%; }
+  .service.service-transport p { font-size: 1rem; line-height: 1.4; margin-top: 12px; min-height: 0; hyphens: none; }
+  .service.service-transport .service-action { margin-top: 12px; }
+  .service-transport-image { width: 100%; object-fit: contain; object-position: right center; }
   .service.service-transport::before {
     background: linear-gradient(90deg, #514334 0%, #514334f5 25%, #514334d9 43%, #51433466 65%, transparent 100%);
   }
+}
+
+/* Each service is a separate card, with the page visible in the gaps. */
+.service-grid {
+  gap: 20px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.service-grid .service {
+  border: 1px solid var(--accent-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.service-grid .service:not(.service-transport) {
+  background: var(--marble-base) url('/images/dark-gold-marble.webp') center / cover;
+  grid-column: auto;
+}
+@media (max-width:760px) {
+  .service-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
 }
