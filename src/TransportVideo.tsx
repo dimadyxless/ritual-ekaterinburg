@@ -13,6 +13,7 @@ export default function TransportVideo() {
         media.load();
       } else {
         media.src = './images/transport-mercedes.mp4';
+        media.playbackRate = 1.2;
         media.play().catch(() => { /* Keep the poster if autoplay is unavailable. */ });
       }
     };
