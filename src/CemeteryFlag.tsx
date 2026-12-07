@@ -31,9 +31,14 @@ export default function CemeteryFlag() {
         toned=mix(toned,vec3(.318,.263,.204),.24)*.80;
         float along=clamp((q.x-.315)/.38,0.0,1.0);
         float top=mix(.098,.225,along);
-        float bottom=mix(.389,.442,along);
-        float fabric=smoothstep(.312,.323,q.x)*(1.0-smoothstep(.683,.700,q.x));
-        fabric*=smoothstep(top,top+.012,q.y)*(1.0-smoothstep(bottom-.012,bottom,q.y));
+        float chroma=max(color.r,max(color.g,color.b))-min(color.r,min(color.g,color.b));
+        // Follow the red/blue cloth pixels, not a straight bottom boundary.
+        // Neutral sky below the waving hem must retain the background grade.
+        float coloredCloth=smoothstep(.09,.23,chroma);
+        float whiteCloth=1.0-smoothstep(.205,.265,q.y);
+        float fabric=smoothstep(.312,.321,q.x)*(1.0-smoothstep(.699,.711,q.x));
+        fabric*=smoothstep(top,top+.012,q.y)*(1.0-smoothstep(.455,.475,q.y));
+        fabric*=max(coloredCloth,whiteCloth);
         vec3 flag=mix(vec3(luminance),color,1.06)*1.02;
         gl_FragColor=vec4(mix(toned,flag,fabric),1.0);
       }`);
