@@ -3013,7 +3013,7 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
 /* Shared contact actions for dialogs and expanded service cards. */
 .contact-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
 .contact-actions > button { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 12px; font: inherit; }
-.contact-actions .contact-call { min-height: 64px; background: linear-gradient(110deg, #f3e2c2, #dfc298); border: 1px solid #d5ae6a; color: #332719; font-size: 20px; font-weight: 600; }
+.contact-actions .contact-call { min-height: 64px; background: linear-gradient(rgba(224,195,151,.06), rgba(224,195,151,.06)), url('../public/images/dark-gold-marble.webp') center / cover; border: 1px solid var(--accent-border); color: var(--navigation-ink); font-size: 20px; font-weight: 400; box-shadow: 0 4px 14px #211a1426; text-shadow: none; }
 .contact-actions .contact-max { background: transparent; border: 1px solid #a68a58; color: #eee2cd; font-size: 17px; }
 .contact-actions > button:disabled { opacity: 1; cursor: not-allowed; }
 .contact-actions .contact-max img { flex: 0 0 24px; width: 24px; height: 24px; }
