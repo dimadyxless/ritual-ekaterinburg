@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import CemeteryFlag from './CemeteryFlag';
 import { ArrowUpRight, Check, ChevronDown, Flower2, MapPin, MessageCircle, Phone, Truck, X } from 'lucide-react';
 
 const services = [
@@ -52,16 +53,19 @@ export default function Home() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
   function finishContact() {
+    setContactOpen(false);
     resetClosing();
     const trigger = contactTrigger.current;
     if (trigger?.isConnected && trigger.getClientRects().length) trigger.focus();
   }
   const [contactTitle, setContactTitle] = useState('Давайте обсудим, какая помощь нужна');
+  const [contactOpen, setContactOpen] = useState(false);
 
   function openContact(transport: boolean | 'monument' | 'svo' = false) {
     if (!dialog.current?.open) contactTrigger.current = document.activeElement as HTMLElement;
     setContactTitle(transport === 'svo' ? 'Помощь в захоронении участников СВО' : transport === 'monument' ? 'Заказать памятник' : transport ? 'Заказать перевозку' : 'Давайте обсудим, какая помощь нужна');
     setMenuOpen(false);
+    setContactOpen(true);
     resetClosing();
     if (!dialog.current?.open) dialog.current?.showModal();
   }
@@ -210,7 +214,7 @@ export default function Home() {
         </div>
       </footer>
       <dialog ref={dialog} aria-labelledby="contact-title" aria-describedby="contact-description" className={contactTitle === 'Заказать перевозку' ? 'contact-dialog transport-dialog' : 'contact-dialog'} onClose={finishContact} onCancel={(event) => { event.preventDefault(); closeContact(); }} onClick={(event) => { if (event.target !== event.currentTarget) return; const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeContact(); }}>
-        <button className="dialog-close" aria-label="Закрыть" onClick={closeContact}><X /></button><p className="eyebrow">ЕКАТЕРИНБУРГ</p><h2 id="contact-title">{contactTitle}</h2><p id="contact-description">{contactTitle === 'Заказать памятник' ? 'Расскажите о желаемой форме, материале и оформлении памятника. Если есть, подготовьте фотографию или пример.' : contactTitle === 'Заказать перевозку' ? 'Выберите удобный способ связи. Для перевозки подготовьте адрес отправления и место назначения.' : 'Расскажите, какая помощь вам нужна. Обсудим ваши пожелания и дальнейшие шаги.'}</p>{contactTitle === 'Заказать перевозку' && <img className="transport-photo" src="./images/transport-fords-clean.webp" alt="Два автомобиля Ford для перевозки" width="1200" height="800" />}{contactTitle === 'Заказать перевозку' ? <div className="dialog-options transport-contact-cards"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div className="messenger-icons-card"><div className="social-options" aria-label="Способы связи">{[['max','MAX'],['vk','VK'],['telegram','Telegram'],['whatsapp','WhatsApp']].map(([id,label]) => <button key={id} type="button" className={'social-option social-'+id} aria-label={label + ' — ссылка пока не добавлена'} disabled title={label + ' — ссылка пока не добавлена'}><span className="social-icon"><img src={'./images/social-'+id+'.svg'} alt="" width="28" height="28" /></span><span className="social-label">{label}</span></button>)}</div><p className="contact-unavailable">Ссылки на мессенджеры пока не добавлены.</p></div></div> : <div className="dialog-options"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div><MessageCircle size={23} /><strong>В мессенджере</strong><span>Ссылка будет добавлена</span></div></div>}{contactTitle !== 'Заказать перевозку' && <p className="demo-note">Это предварительный макет. Приём обращений станет доступен после добавления контактов компании.</p>}{contactTitle !== 'Заказать перевозку' && <button className="button outline" onClick={closeContact}>Вернуться на сайт</button>}
+        <button className="dialog-close" aria-label="Закрыть" onClick={closeContact}><X /></button><p className="eyebrow">ЕКАТЕРИНБУРГ</p><h2 id="contact-title">{contactTitle}</h2><p id="contact-description">{contactTitle === 'Заказать памятник' ? 'Расскажите о желаемой форме, материале и оформлении памятника. Если есть, подготовьте фотографию или пример.' : contactTitle === 'Заказать перевозку' ? 'Выберите удобный способ связи. Для перевозки подготовьте адрес отправления и место назначения.' : 'Расскажите, какая помощь вам нужна. Обсудим ваши пожелания и дальнейшие шаги.'}</p>{contactOpen && contactTitle === 'Помощь в захоронении участников СВО' && <CemeteryFlag />}{contactTitle === 'Заказать перевозку' && <img className="transport-photo" src="./images/transport-fords-clean.webp" alt="Два автомобиля Ford для перевозки" width="1200" height="800" />}{contactTitle === 'Заказать перевозку' ? <div className="dialog-options transport-contact-cards"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div className="messenger-icons-card"><div className="social-options" aria-label="Способы связи">{[['max','MAX'],['vk','VK'],['telegram','Telegram'],['whatsapp','WhatsApp']].map(([id,label]) => <button key={id} type="button" className={'social-option social-'+id} aria-label={label + ' — ссылка пока не добавлена'} disabled title={label + ' — ссылка пока не добавлена'}><span className="social-icon"><img src={'./images/social-'+id+'.svg'} alt="" width="28" height="28" /></span><span className="social-label">{label}</span></button>)}</div><p className="contact-unavailable">Ссылки на мессенджеры пока не добавлены.</p></div></div> : <div className="dialog-options"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div><MessageCircle size={23} /><strong>В мессенджере</strong><span>Ссылка будет добавлена</span></div></div>}{contactTitle !== 'Заказать перевозку' && <p className="demo-note">Это предварительный макет. Приём обращений станет доступен после добавления контактов компании.</p>}{contactTitle !== 'Заказать перевозку' && <button className="button outline" onClick={closeContact}>Вернуться на сайт</button>}
       </dialog>
     </>
   );
