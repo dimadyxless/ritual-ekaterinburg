@@ -20,10 +20,10 @@ export default function CemeteryFlag() {
         float anchored=smoothstep(.312,.47,q.x)*(1.0-smoothstep(.70,.75,q.x));
         float band=smoothstep(.065,.115,q.y)*(1.0-smoothstep(.445,.50,q.y));
         float area=anchored*band;
-        float phase=(q.x-.312)*21.0-time*1.65;
+        float phase=(q.x-.312)*21.0-time*1.4;
         float wave=sin(phase)+.28*sin(phase*1.8+q.y*7.0-time*.35);
-        q.y+=wave*.009*area;
-        q.x+=cos(phase)*.0025*area;
+        q.y+=wave*.014*area;
+        q.x+=cos(phase)*.0035*area;
         vec3 color=texture2D(photo,vec2(q.x,1.0-q.y)).rgb;
         // Bronze grading for the scene, with a feathered fabric-only exception.
         float luminance=dot(color,vec3(.2126,.7152,.0722));
