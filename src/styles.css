@@ -2915,3 +2915,18 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
   border-color: var(--navigation-ink);
 }
 .button.gold.transport-order-preview:focus-visible { outline: 2px solid var(--navigation-ink); outline-offset: 4px; }
+
+/* LED light on the wall; shares the hero image crop on every screen. */
+.hero-art .hero-image.hero-led {
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: hero-led-breathe 7s ease-in-out infinite;
+  will-change: opacity;
+}
+@keyframes hero-led-breathe {
+  0%, 100% { opacity: .16; }
+  50% { opacity: .95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .hero-image.hero-led { animation: none; opacity: .5; will-change: auto; }
+}
