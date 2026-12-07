@@ -2920,12 +2920,12 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
 .hero-art .hero-image.hero-led {
   pointer-events: none;
   mix-blend-mode: screen;
-  animation: hero-led-breathe 7s ease-in-out infinite;
+  animation: hero-led-breathe 4s ease-in-out infinite;
   will-change: opacity;
 }
 @keyframes hero-led-breathe {
-  0%, 100% { opacity: .16; }
-  50% { opacity: .95; }
+  0%, 100% { opacity: .04; }
+  50% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-art .hero-image.hero-led { animation: none; opacity: .5; will-change: auto; }
