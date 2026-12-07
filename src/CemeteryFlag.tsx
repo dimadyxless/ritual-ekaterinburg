@@ -1,11 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 // A still photograph with a localized travelling fabric wave; the cemetery stays fixed.
 export default function CemeteryFlag() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [paused, setPaused] = useState(false);
-  const pausedRef = useRef(false);
-  useEffect(() => { pausedRef.current = paused; }, [paused]);
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -54,7 +51,7 @@ export default function CemeteryFlag() {
         if(now-previous<33) return;
         const delta=Math.min((now-previous)/1000,.05);previous=now;
         if(!visible || document.hidden || !canvas.closest('dialog')?.open) return;
-        if(!motion.matches && !pausedRef.current) elapsed+=delta;
+        if(!motion.matches) elapsed+=delta;
         gl.uniform1f(timeLocation,elapsed);gl.drawArrays(gl.TRIANGLES,0,6);canvas.style.opacity='1';
       };raf=requestAnimationFrame(draw);
     };
@@ -63,6 +60,5 @@ export default function CemeteryFlag() {
   }, []);
   return <figure className="cemetery-scene">
     <div className="cemetery-scene-media"><img src="./images/cemetery-russian-flag.webp" width="1200" height="800" alt="Российский флаг над памятниками и цветами на кладбище" /><canvas ref={canvasRef} aria-hidden="true" /></div>
-    <button type="button" className="cemetery-motion-toggle" onClick={()=>setPaused(!paused)} aria-pressed={paused}>{paused ? 'Продолжить анимацию' : 'Приостановить анимацию'}</button>
   </figure>;
 }

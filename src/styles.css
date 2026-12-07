@@ -2938,3 +2938,29 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
 .cemetery-motion-toggle { display: block; margin: 8px 0 0 auto; padding: 10px 12px; min-height: 44px; border: 1px solid var(--accent-border); border-radius: 8px; background: transparent; color: var(--surface-ink); font: inherit; font-size: 13px; cursor: pointer; }
 .cemetery-motion-toggle:focus-visible { outline: 2px solid var(--navigation-ink); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .cemetery-motion-toggle, .cemetery-scene-media canvas { display: none; } }
+
+/* Assistance uses the same bronze contact surfaces as the expanded cards. */
+.contact-dialog.assistance-dialog {
+  background: #514334;
+  color: var(--surface-ink);
+  border: 1px solid var(--accent-border);
+  border-radius: 16px;
+  padding: 28px;
+}
+.assistance-dialog .dialog-close {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--navigation-ink);
+}
+.assistance-dialog .cemetery-scene { margin: 22px 0; }
+.assistance-dialog .cemetery-scene-media { border-radius: 12px; }
+.assistance-dialog .inline-contact-options { max-width: none; }
+.assistance-dialog .inline-contact-options > div:first-child { flex-direction: row; align-items: center; flex-wrap: wrap; }
+.assistance-dialog .inline-contact-options > div:first-child > span { width: 100%; }
+.assistance-dialog .inline-socials { background: transparent; }
+.assistance-dialog .contact-unavailable { margin-bottom: 0; }
+@media (max-width:760px) {
+  .contact-dialog.assistance-dialog { padding: 24px 20px; }
+  .assistance-dialog .inline-contact-options { grid-template-columns: 1fr; gap: 12px; }
+}
