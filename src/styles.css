@@ -2953,8 +2953,17 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
   box-shadow: none;
   color: var(--navigation-ink);
 }
-.assistance-dialog .cemetery-scene { margin: 22px 0; }
-.assistance-dialog .cemetery-scene-media { border-radius: 12px; }
+.assistance-dialog .cemetery-scene { margin: 12px -28px 8px; }
+.assistance-dialog .cemetery-scene-media { border-radius: 0; }
+.assistance-dialog .cemetery-scene-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #514334 0%, #514334 3%, #51433480 11%, #51433400 25%, #51433400 65%, #51433480 85%, #514334 97%, #514334 100%),
+    linear-gradient(90deg, #514334 0%, #51433400 13%, #51433400 87%, #514334 100%);
+}
 .assistance-dialog .inline-contact-options { max-width: none; }
 .assistance-dialog .inline-contact-options > div:first-child { flex-direction: row; align-items: center; flex-wrap: wrap; }
 .assistance-dialog .inline-contact-options > div:first-child > span { width: 100%; }
@@ -2962,5 +2971,6 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
 .assistance-dialog .contact-unavailable { margin-bottom: 0; }
 @media (max-width:760px) {
   .contact-dialog.assistance-dialog { padding: 24px 20px; }
+  .assistance-dialog .cemetery-scene { margin-inline: -20px; }
   .assistance-dialog .inline-contact-options { grid-template-columns: 1fr; gap: 12px; }
 }
