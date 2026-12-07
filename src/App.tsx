@@ -114,7 +114,7 @@ export default function Home() {
             <p className="body-copy">Спокойно о том, что важно: подготовка к обращению, перевозка и оформление памятника.</p>
             <div className="blog-articles">
               <article><p className="eyebrow">ПЕРВОЕ ОБРАЩЕНИЕ</p><h2>С чего начать разговор</h2><p>Кратко расскажите, какая помощь нужна: перевозка, подготовка прощания или памятник. Назовите удобный способ связи и вопросы, которые хотите обсудить.</p><p>Перед подтверждением заказа уточните перечень услуг, стоимость и сроки. Договорённости удобно сохранить в одном сообщении.</p></article>
-              <article><p className="eyebrow">ПЕРЕВОЗКА</p><h2>Что подготовить для заказа</h2><p>Запишите адрес отправления и место назначения, желаемые дату и время. Если есть особенности подъезда, сообщите о них заранее.</p><p>Обсудите маршрут, состав услуги и итоговую стоимость. Уточните, какая информация потребуется именно для вашей ситуации.</p><button className="button gold" onClick={() => openContact(true)}>Заказать перевозку <ArrowUpRight size={18}/></button></article>
+              <article><p className="eyebrow">ПЕРЕВОЗКА</p><h2>Что подготовить для заказа</h2><p>Запишите адрес отправления и место назначения, желаемые дату и время. Если есть особенности подъезда, сообщите о них заранее.</p><p>Обсудите маршрут, состав услуги и итоговую стоимость. Уточните, какая информация потребуется именно для вашей ситуации.</p><button className="button gold transport-order-preview" onClick={() => openContact(true)}>Заказать перевозку <ArrowUpRight size={18}/></button></article>
               <article><p className="eyebrow">ПАМЯТНИКИ</p><h2>Какие детали продумать заранее</h2><p>Соберите пожелания к форме и материалу, выберите фотографию, проверьте написание имени и дат. Если есть пример оформления, сохраните его для обсуждения.</p><p>До изготовления согласуйте макет, размеры, надпись, стоимость и условия установки.</p><a className="button gold" href="./monuments.html">Подробнее о памятниках <ArrowUpRight size={18}/></a></article>
             </div>
           </section>
@@ -145,7 +145,7 @@ export default function Home() {
           <div className="hero-content container">
               <h1 id="hero-title">Бережно поможем<br />в <em>трудный момент.</em></h1>
             <p className="hero-description">Организация прощания и перевозка.<br />С вниманием к вашей семье<br className="mobile-break" /> и уважением к памяти близкого.</p>
-            <div className="hero-actions"><button className="button gold" onClick={() => openContact(true)}><Truck size={19} /> Заказать перевозку <ArrowUpRight size={18} /></button></div>
+            <div className="hero-actions"><button className="button gold transport-order-preview" onClick={() => openContact(true)}><Truck size={19} /> Заказать перевозку <ArrowUpRight size={18} /></button></div>
             
           </div>
         </section>
@@ -164,7 +164,7 @@ export default function Home() {
         </section>
         <section className="steps-section section atmosphere-section"><div className="container"><p className="eyebrow">С ЧЕГО НАЧАТЬ</p><h2>Вам достаточно <em>связаться с нами</em></h2><div className="steps"><article><span className="step-number">01</span><h3>Расскажите о ситуации</h3><p>Позвоните или напишите.<br />Начнём с того, какая помощь нужна.</p></article><article><span className="step-number">02</span><h3>Обсудим детали</h3><p>Уточним пожелания, адреса,<br />сроки и состав услуг.</p></article><article><span className="step-number">03</span><h3>Согласуем порядок работы</h3><p>Определим стоимость<br />и последовательность действий.</p></article></div></div></section>
 
-        <section className="transport-section"><div><p className="eyebrow">ПЕРЕВОЗКА В ЕКАТЕРИНБУРГЕ</p><h2>Помощь начинается<br /><em>с одного обращения</em></h2><p>Сообщите адрес и нужный маршрут.<br />Остальные детали обсудим вместе.</p></div><button className="button gold" onClick={() => openContact(true)}><Truck size={19} /> Заказать перевозку <ArrowUpRight size={18} /></button></section>
+        <section className="transport-section"><div><p className="eyebrow">ПЕРЕВОЗКА В ЕКАТЕРИНБУРГЕ</p><h2>Помощь начинается<br /><em>с одного обращения</em></h2><p>Сообщите адрес и нужный маршрут.<br />Остальные детали обсудим вместе.</p></div><button className="button gold transport-order-preview" onClick={() => openContact(true)}><Truck size={19} /> Заказать перевозку <ArrowUpRight size={18} /></button></section>
 
         <section className="faq-section section" id="questions"><div><p className="eyebrow">ОТВЕТЫ НА ВОПРОСЫ</p><h2>Чтобы стало<br /><em>немного понятнее</em></h2><p className="body-copy">Если ваш вопрос остался —<br />мы готовы его обсудить.</p><button className="text-link" onClick={() => openContact()}>Задать вопрос <ArrowUpRight size={17} /></button></div><div className="faq-list">{questions.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={18} /></summary><p>{answer}</p></details>)}</div></section>
 

@@ -2898,3 +2898,20 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
 @media (max-width: 760px) {
   .family-support-note { padding: 18px 20px; margin-bottom: 20px; }
 }
+
+/* Local transport CTA proposal: header marble treatment, without a flag. */
+.button.gold.transport-order-preview {
+  background: linear-gradient(rgba(224,195,151,.06), rgba(224,195,151,.06)), url('/images/dark-gold-marble.webp') center / cover;
+  color: var(--navigation-ink);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  font-weight: 400;
+  box-shadow: 0 4px 14px #211a1426;
+  text-shadow: none;
+}
+.button.gold.transport-order-preview:hover {
+  background: linear-gradient(rgba(224,195,151,.14), rgba(224,195,151,.14)), url('/images/dark-gold-marble.webp') center / cover;
+  color: var(--navigation-ink);
+  border-color: var(--navigation-ink);
+}
+.button.gold.transport-order-preview:focus-visible { outline: 2px solid var(--navigation-ink); outline-offset: 4px; }
