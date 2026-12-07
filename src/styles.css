@@ -2954,14 +2954,21 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
   color: var(--navigation-ink);
 }
 .assistance-dialog .cemetery-scene { margin: 12px -28px 8px; }
-.assistance-dialog .cemetery-scene-media { border-radius: 0; }
+.assistance-dialog .cemetery-scene-media {
+  border-radius: 0;
+  /* Fade the entire photo/canvas layer, including its antialiased edge pixels. */
+  mask-image: linear-gradient(180deg,
+    transparent 0%, transparent 3%, #00000005 6%, #00000014 10%,
+    #00000038 15%, #00000070 21%, #000000b8 28%, #000000ed 35%, #000 41%,
+    #000 55%, #000000ed 62%, #000000b8 69%, #00000070 77%,
+    #00000038 84%, #00000014 90%, #00000005 94%, transparent 97%, transparent 100%);
+}
 .assistance-dialog .cemetery-scene-media::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, #514334 0%, #514334 3%, #51433480 11%, #51433400 25%, #51433400 65%, #51433480 85%, #514334 97%, #514334 100%),
     linear-gradient(90deg, #514334 0%, #51433400 13%, #51433400 87%, #514334 100%);
 }
 .assistance-dialog .inline-contact-options { max-width: none; }
