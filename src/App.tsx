@@ -17,6 +17,14 @@ const questions = [
   ['Можно ли обратиться только за перевозкой?', 'В этом макете перевозка предусмотрена как отдельная услуга. Доступные маршруты и условия нужно уточнить у компании.'],
 ];
 
+function ContactActions() {
+  return <div className="contact-actions" aria-label="Способы связи">
+    <button type="button" className="contact-call" disabled title="Номер компании пока не добавлен"><Phone size={23} aria-hidden="true" />Позвонить</button>
+    <button type="button" className="contact-max" disabled title="Ссылка MAX пока не добавлена"><img src="./images/social-max-white.svg" width="24" height="24" alt="" />Написать в MAX</button>
+    <p className="contact-unavailable">Контакты компании пока не добавлены.</p>
+  </div>;
+}
+
 export default function Home() {
   useEffect(() => { document.documentElement.dataset.cardVariant = 'whole'; return () => { delete document.documentElement.dataset.cardVariant; }; }, []);
   const isBlog = window.location.pathname.endsWith('/blog.html');
@@ -86,9 +94,7 @@ export default function Home() {
       </button>
       <div id={'service-panel-' + index} className="service-reveal" inert={!expanded} aria-hidden={!expanded}>
         <div className="service-reveal-clip"><div className="service-reveal-content">
-          <div className="inline-contact-options"><div><Phone size={22} /><strong>По телефону</strong><span>Номер будет добавлен</span></div>
-          <div className="inline-socials">{[['max','MAX'],['vk','VK'],['telegram','Telegram'],['whatsapp','WhatsApp']].map(([id,label]) => <button key={id} disabled title="Ссылка пока не добавлена"><span className={"inline-social-icon icon-" + id}><img src={'./images/social-'+id+(id === 'max' ? '-white' : ['vk','telegram'].includes(id) ? '-color' : '')+'.svg'} width="24" height="24" alt="" /></span>{label}</button>)}</div></div>
-          <p className="contact-unavailable">Контакты компании пока не добавлены.</p>
+          <ContactActions />
         </div></div>
       </div>
     </article>;
@@ -216,7 +222,7 @@ export default function Home() {
         </div>
       </footer>
       <dialog ref={dialog} aria-labelledby="contact-title" aria-describedby="contact-description" className={contactTitle === 'Заказать перевозку' ? 'contact-dialog transport-dialog' : isAssistance ? 'contact-dialog assistance-dialog' : 'contact-dialog'} onClose={finishContact} onCancel={(event) => { event.preventDefault(); closeContact(); }} onClick={(event) => { if (event.target !== event.currentTarget) return; const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeContact(); }}>
-        <button className="dialog-close" aria-label="Закрыть" onClick={closeContact}><X /></button><p className="eyebrow">ЕКАТЕРИНБУРГ</p><h2 id="contact-title">{contactTitle}</h2><p id="contact-description">{contactTitle === 'Заказать памятник' ? 'Расскажите о желаемой форме, материале и оформлении памятника. Если есть, подготовьте фотографию или пример.' : contactTitle === 'Заказать перевозку' ? 'Выберите удобный способ связи. Для перевозки подготовьте адрес отправления и место назначения.' : 'Расскажите, какая помощь вам нужна. Обсудим ваши пожелания и дальнейшие шаги.'}</p>{contactOpen && contactTitle === 'Помощь в захоронении участников СВО' && <CemeteryFlag />}{contactOpen && contactTitle === 'Заказать перевозку' && <TransportVideo />}{isAssistance ? <div className="assistance-contacts"><div className="inline-contact-options"><div><Phone size={22} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div className="inline-socials">{[['max','MAX'],['vk','VK'],['telegram','Telegram'],['whatsapp','WhatsApp']].map(([id,label]) => <button key={id} disabled title="Ссылка пока не добавлена"><span className={'inline-social-icon icon-'+id}><img src={'./images/social-'+id+(id==='max'?'-white':['vk','telegram'].includes(id)?'-color':'')+'.svg'} width="28" height="28" alt="" /></span>{label}</button>)}</div></div><p className="contact-unavailable">Контакты компании пока не добавлены.</p></div> : contactTitle === 'Заказать перевозку' ? <div className="dialog-options transport-contact-cards"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div className="messenger-icons-card"><div className="social-options" aria-label="Способы связи">{[['max','MAX'],['vk','VK'],['telegram','Telegram'],['whatsapp','WhatsApp']].map(([id,label]) => <button key={id} type="button" className={'social-option social-'+id} aria-label={label + ' — ссылка пока не добавлена'} disabled title={label + ' — ссылка пока не добавлена'}><span className="social-icon"><img src={'./images/social-'+id+'.svg'} alt="" width="28" height="28" /></span><span className="social-label">{label}</span></button>)}</div><p className="contact-unavailable">Ссылки на мессенджеры пока не добавлены.</p></div></div> : <div className="dialog-options"><div><Phone size={23} /><strong>По телефону</strong><span>Номер будет добавлен</span></div><div><MessageCircle size={23} /><strong>В мессенджере</strong><span>Ссылка будет добавлена</span></div></div>}{contactTitle !== 'Заказать перевозку' && !isAssistance && <p className="demo-note">Это предварительный макет. Приём обращений станет доступен после добавления контактов компании.</p>}{contactTitle !== 'Заказать перевозку' && !isAssistance && <button className="button outline" onClick={closeContact}>Вернуться на сайт</button>}
+        <button className="dialog-close" aria-label="Закрыть" onClick={closeContact}><X /></button><p className="eyebrow">ЕКАТЕРИНБУРГ</p><h2 id="contact-title">{contactTitle}</h2><p id="contact-description">{contactTitle === 'Заказать памятник' ? 'Расскажите о желаемой форме, материале и оформлении памятника. Если есть, подготовьте фотографию или пример.' : contactTitle === 'Заказать перевозку' ? 'Выберите удобный способ связи. Для перевозки подготовьте адрес отправления и место назначения.' : 'Расскажите, какая помощь вам нужна. Обсудим ваши пожелания и дальнейшие шаги.'}</p>{contactOpen && contactTitle === 'Помощь в захоронении участников СВО' && <CemeteryFlag />}{contactOpen && contactTitle === 'Заказать перевозку' && <TransportVideo />}<ContactActions />
       </dialog>
     </>
   );
