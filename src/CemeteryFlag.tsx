@@ -25,7 +25,17 @@ export default function CemeteryFlag() {
         q.y+=wave*.009*area;
         q.x+=cos(phase)*.0025*area;
         vec3 color=texture2D(photo,vec2(q.x,1.0-q.y)).rgb;
-        gl_FragColor=vec4(color,1.0);
+        // Bronze grading for the scene, with a feathered fabric-only exception.
+        float luminance=dot(color,vec3(.2126,.7152,.0722));
+        vec3 toned=mix(vec3(luminance),color,.52);
+        toned=mix(toned,vec3(.318,.263,.204),.24)*.80;
+        float along=clamp((q.x-.315)/.38,0.0,1.0);
+        float top=mix(.098,.225,along);
+        float bottom=mix(.389,.442,along);
+        float fabric=smoothstep(.312,.323,q.x)*(1.0-smoothstep(.683,.700,q.x));
+        fabric*=smoothstep(top,top+.012,q.y)*(1.0-smoothstep(bottom-.012,bottom,q.y));
+        vec3 flag=mix(vec3(luminance),color,1.06)*1.02;
+        gl_FragColor=vec4(mix(toned,flag,fabric),1.0);
       }`);
     gl.compileShader(fragment);
     const program=gl.createProgram()!;

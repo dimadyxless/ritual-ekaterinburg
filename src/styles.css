@@ -2937,7 +2937,7 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
 .cemetery-scene-media canvas { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .cemetery-motion-toggle { display: block; margin: 8px 0 0 auto; padding: 10px 12px; min-height: 44px; border: 1px solid var(--accent-border); border-radius: 8px; background: transparent; color: var(--surface-ink); font: inherit; font-size: 13px; cursor: pointer; }
 .cemetery-motion-toggle:focus-visible { outline: 2px solid var(--navigation-ink); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .cemetery-motion-toggle, .cemetery-scene-media canvas { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cemetery-motion-toggle { display: none; } }
 
 /* Assistance uses the same bronze contact surfaces as the expanded cards. */
 .contact-dialog.assistance-dialog {
@@ -2981,3 +2981,6 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
   .assistance-dialog .cemetery-scene { margin-inline: -20px; }
   .assistance-dialog .inline-contact-options { grid-template-columns: 1fr; gap: 12px; }
 }
+
+/* Static fallback is also subdued; the canvas grades the flag separately. */
+.cemetery-scene-media img { filter: saturate(.6) sepia(.18) brightness(.78); }
