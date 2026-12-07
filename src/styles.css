@@ -3000,8 +3000,12 @@ html[data-card-variant=whole] .service-reveal { transition: grid-template-rows 3
   aspect-ratio: 3 / 2;
   object-fit: contain;
   opacity: 1;
-  filter: saturate(.58) sepia(.16) brightness(.7);
+  filter: saturate(.58) sepia(.04) brightness(.85) contrast(1.45);
 }
 @media (max-width:760px) {
   .transport-dialog .transport-photo { width: calc(100% + 36px); margin: 10px -18px 16px; }
 }
+
+/* Video highlights stay opaque after the entrance; edge masks provide the fade. */
+@keyframes transport-video-enter { from { opacity: 0; } to { opacity: 1; } }
+.transport-dialog[open] .transport-video { animation-name: transport-video-enter; }
